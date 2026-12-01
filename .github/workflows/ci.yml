@@ -1,5 +1,7 @@
 name: ci
 on: [push, pull_request]
+# Fast checks only (~2-3 min). The slow suites (integration tests, RAG eval, Playwright e2e)
+# run locally: see docs/RUNBOOK.md.
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -9,16 +11,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv venv --python 3.12 .venv && uv pip install --python .venv -e ".[dev]"
-      - run: .venv/bin/python scripts/check_gigsim_frozen.py
-      - name: repo rules (no secrets, no inline prompts)
+      - name: repo rules (gigsim frozen, no secrets, no inline prompts)
         run: |
+          .venv/bin/python scripts/check_gigsim_frozen.py
           .venv/bin/python scripts/check_no_secrets.py
           .venv/bin/python scripts/check_prompts.py
       - run: .venv/bin/python -m ruff check agent rag mcp_servers apps evals worker scripts tests
-      - name: contract tests (MCP tool schemas)
-        run: .venv/bin/python -m pytest -q tests/contract
-      - run: .venv/bin/python -m pytest -q
-      - run: .venv/bin/python -m evals.runners.rag_eval --split all
+      - name: unit + contract tests
+        run: .venv/bin/python -m pytest -q tests/unit tests/contract
 
   web:
     runs-on: ubuntu-latest
@@ -27,9 +27,6 @@ jobs:
         working-directory: apps/web
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5   # Playwright starts the real Python API (fake LLM)
-      - run: uv venv --python 3.12 .venv && uv pip install --python .venv -e .
-        working-directory: .
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -37,16 +34,3 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - run: npm ci
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - name: Playwright e2e (sample-data mode, no backend)
-        run: npx playwright test --reporter=list,html   # html -> playwright-report/
-        env:
-          PW_CHANNEL: chromium   # local default is msedge
-          CI: "true"             # html reporter must not open a browser
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report
-          path: apps/web/playwright-report/
-          if-no-files-found: ignore
-          retention-days: 14
