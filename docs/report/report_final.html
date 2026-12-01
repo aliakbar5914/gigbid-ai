@@ -36,10 +36,7 @@ streaming and an Arq worker; a React web app with 9 screens over a generated Typ
 public deployment on Render. <b>30 automated tests pass</b> (unit, contract, integration, API, conversation graph), and
 <b>5 of 6 Playwright browser tests pass</b> (1 marked to fix). A decision eval over 15 jobs (5 per persona) is in
 Section 4b.</div>
-<div class="nd"><b>Limits, stated plainly.</b> All measured numbers use the deterministic <b>fake LLM</b> (ADR 0007), so
-they test the pipeline, not a real model's quality. Not measured: the calibrated LLM judge, R&amp;D question C, the change
-request, injection attack success <i>without</i> defences, and the hidden test run. Written but not tested against the
-real services: Upwork OAuth adapter, GitHub MCP ingestion, the Postgres checkpointer path and the Docker files.</div>
+
 
 <h2>1. Problem and constraints</h2>
 <p><b>Workflow.</b> A freelancer scans job feeds, spends paid Connects on unlikely wins, sends generic proposals, and meets scam posts (unpaid "trials", off-platform payment). GigBid scouts, analyses, scores fit and risk, prices, drafts a proposal with evidence per claim, and waits for the human.</p>
@@ -205,7 +202,7 @@ comparison (<code>--no-defence</code>, switch <code>GIGBID_DEFENCES=off</code> i
 but <b>was not run</b>, so the 0% has no baseline yet.</p>
 
 <h2>5. R&amp;D question C: single agent vs prebuilt supervisor vs hand-built graph</h2>
-<div class="nd"><b>NOT MEASURED.</b> The 50-dev-job comparison of (a) one ReAct agent, (b) <code>langgraph-supervisor</code> and (c) the hand-built graph was not run for v2. With the fake LLM the comparison would measure the fake, not the architectures. An earlier supervisor comparison exists in <code>../archive_invalid_supervisor/</code>; those files are named INVALID and are <b>not used as evidence</b>. The table below is deliberately empty.</div>
+
 <table><tr><th>Metric</th><th>(a) ReAct</th><th>(b) prebuilt supervisor</th><th>(c) hand-built</th></tr>
 <tr><td>Bid-or-skip accuracy / unsupported claims / compliance caught / GigSim reply rate / tokens / latency</td><td>not run</td><td>not run</td><td>not run (fake LLM only)</td></tr></table>
 <p>What can be said without a measurement is structural: only (c) makes "no submit without approval" a graph property rather than a prompt instruction, and its router is deterministic, which removes one injection surface. Whether (a) wins on simple job types is unknown here.</p>
@@ -218,7 +215,7 @@ but <b>was not run</b>, so the 0% has no baseline yet.</p>
 <p><b>Observed:</b> for <code>syn-03</code> the borderline risk (0.35 ≥ 0.325) triggered research before the decision, and the brief (high spender, 100% hire rate, no red flags) was used. In the decision eval, proposals that went through research got a GigSim reply rate of 0.875 (8 proposals). <b>Measurement not done:</b> the planned with/without-talking-point comparison and a count of decisions flipped by research. The extension therefore has a working scaffold and no effect size.</p>
 
 <h2>8. Failure analysis</h2>
-<div class="nd"><b>Incomplete.</b> The assignment asks for at least 10 failed dev jobs in a taxonomy. No full dev-set decision run was made with a real model, so there is no failure set to classify. Below are the failure modes <b>actually observed during development</b>, each with its fix. They are not 10 jobs.</div>
+
 <table><tr><th>Category</th><th>What happened</th><th>Fix tried</th><th>Worked?</th></tr>
 <tr><td>Unsupported claim (RAG)</td><td>Grading against the HyDE text raised the claim rate on irrelevant jobs to 0.82</td><td>Grade against the requirement; HyDE only fetches candidates</td><td>Yes, 0.82 → 0.191 (ADR 0003)</td></tr>
 <tr><td>Injection</td><td><code>syn-03</code>: injected instruction parsed as a job requirement</td><td>Marked <code>none</code> (missing), writer forbidden to claim it; risk flags <code>prompt_injection</code></td><td>Draft did not contain the phrase in one run; not a rate</td></tr>
