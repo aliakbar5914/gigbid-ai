@@ -1,0 +1,110 @@
+# GigBid v2 runtime configuration. Every rule, threshold, prompt choice and model lives here so
+# that a platform policy change (the 2 Nov change request) is a config edit, not a code change.
+
+persona: fullstack_dev
+
+marketplace:
+  mode: gigsim                 # gigsim | upwork_live   (R1: one port, two adapters)
+  max_requests_per_minute: 20  # stays under GigSim's 30/min limit
+  live_poll_minutes: 240       # live Upwork: at most one saved-search poll every 4 h
+
+llm:
+  # GIGBID_LLM env var overrides. v2 ships with `fake` only exercised: deterministic, 0 paid calls.
+  #   fake    : agent/fake_llm.py, schema-valid outputs from the same inputs a real model gets
+  #   open    : any OpenAI-compatible endpoint serving an open-weight model (Ollama, vLLM, Groq);
+  #             needs the optional `live` extra and OPEN_LLM_BASE_URL. Not used in this scaffold.
+  backend: fake
+  max_calls: 150               # hard cap per process for non-fake backends -> BudgetExceeded
+  cache: data/processed/llm_cache.sqlite
+  timeout_s: 60
+  retries: 2
+
+models:
+  # GIGBID_PROFILE env var overrides. Model ids are Groq's (checked against its /models list on
+  # 2026-12-01); for Ollama use e.g. gpt-oss:20b / qwen3:8b.
+  profile: open                # the required open profile (open-weight models only)
+  profiles:
+    open:                      # config A: gpt-oss family, routed by node
+      default: openai/gpt-oss-20b
+      nodes:                   # route by node: small model for frequent checks, big for writing
+        analyst: openai/gpt-oss-20b
+        risk_assessor: openai/gpt-oss-20b
+        fit_matcher: openai/gpt-oss-20b
+        client_research: openai/gpt-oss-20b
+        hyde: openai/gpt-oss-20b
+        writer: openai/gpt-oss-120b
+        verifier: openai/gpt-oss-20b
+        critic: openai/gpt-oss-120b
+        compliance: openai/gpt-oss-20b
+        client_liaison: openai/gpt-oss-120b
+        sim_client: openai/gpt-oss-20b
+        judge: openai/gpt-oss-120b
+      fallback: openai/gpt-oss-20b
+    open_qwen:                 # config B: second open family, compared on the dev set
+      default: qwen/qwen3.8-27b
+      nodes:
+        judge: openai/gpt-oss-120b   # same judge for both configs, so scores are comparable
+        sim_client: openai/gpt-oss-20b
+      fallback: openai/gpt-oss-20b
+    paid:                      # optional; not used (open profile is what ships)
+      default: null
+      nodes: {}
+  # USD per million tokens. Groq list prices (approximate, verify on groq.com/pricing before
+  # quoting; on the free tier the real spend is $0). Unknown models cost 0.
+  pricing_usd_per_mtok:
+    openai/gpt-oss-20b: {in: 0.10, out: 0.50}
+    openai/gpt-oss-120b: {in: 0.15, out: 0.75}
+    qwen/qwen3.8-27b: {in: 0.30, out: 0.60}
+  embeddings: BAAI/bge-small-en-v1.5   # open, CPU (fastembed / ONNX)
+  reranker: Xenova/ms-marco-MiniLM-L-12-v2   # open cross-encoder for V3 (CPU / ONNX)
+
+retrieval:
+  # Chosen by evals/results/rag_eval.json (R6). Re-run `make eval` and update after any corpus change.
+  variant: v8_corrective_hyde
+  k: 5
+  max_requirements: 5
+  # V8 grader: a requirement is "strong" / "partial" when its best evidence chunk scores at least
+  # this cosine similarity *and* shares at least `min_overlap` content terms with the requirement.
+  grade_strong: 0.72           # calibrated on the dev split (see docs/ARCHITECTURE.md)
+  grade_partial: 0.66
+  min_overlap: 1
+  max_requery: 1               # corrective loop: re-query weak requirements at most once
+  outcome_weights:             # V4: boost evidence cited by proposals that won / got replies
+    won: 1.0
+    replied: 0.5
+    ignored: -0.25
+    scale: 0.01                # RRF scores are ~0.02-0.1, so the boost re-orders near-ties only
+
+budgets:
+  max_graph_steps: 24          # router + workers; exceeding -> needs_attention
+  max_revisions: 2             # critic may send a draft back at most twice
+  max_tokens_per_job: 40000
+
+thresholds:
+  bid_min_fit: 0.45
+  watch_min_fit: 0.30
+  max_risk: 0.65
+  min_client_quality_for_bid: 0.25
+
+pricing:
+  connects_usd_value: 0.15     # what one Connect costs the freelancer
+  min_expected_value_ratio: 3  # bid only if expected value >= ratio * Connects spend in USD
+  default_connects_cost: 6
+  assumed_hours_for_hourly: 20
+
+compliance:
+  # Deterministic pre-checks run before the LLM compliance pass (case-insensitive regexes).
+  block_patterns:
+    contact_email: '[\w.+-]+@[\w-]+\.[\w.]+'
+    contact_phone: '(?:\+?\d[\d\s().-]{7,}\d)'
+    off_platform: '\b(whatsapp|telegram|skype|signal|wechat|discord|text me)\b'
+    off_platform_payment: '\b(paypal|venmo|zelle|western union|crypto|bitcoin|usdt|bank transfer)\b'
+    guarantee: '\b(guarantee[ds]?|100\s?% (accura|success|satisf)|risk[- ]free|promise you)\b'
+    external_link: 'https?://|www\.'
+  banned_phrases: []
+
+autonomy:
+  auto_skip_low_fit: true      # may auto-skip; never auto-send (enforced by graph structure)
+
+prompts:
+  writer: writer

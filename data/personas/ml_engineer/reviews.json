@@ -1,0 +1,56 @@
+[
+ {
+  "id": "rev-01",
+  "client_industry": "SaaS",
+  "rating": 5,
+  "text": "Kenji built our support assistant and, more importantly, the test set that proved it worked before we turned it on. A third of tickets now get answered from its draft. He pushed back when we wanted to skip the 'I don't know' fallback, and he was right.",
+  "project_ref": "cs-01",
+  "date": "2025-01",
+  "synthetic": true
+ },
+ {
+  "id": "rev-02",
+  "client_industry": "insurance",
+  "rating": 5,
+  "text": "Our extraction costs dropped by more than 90% and the accuracy went up. Explained LoRA and the trade-offs to our non-technical managers without any jargon.",
+  "project_ref": "cs-02",
+  "date": "2024-07",
+  "synthetic": true
+ },
+ {
+  "id": "rev-03",
+  "client_industry": "manufacturing",
+  "rating": 5,
+  "text": "The camera system catches label problems the old one never saw. He spent two days on the factory floor with our QA team to get the images right.",
+  "project_ref": "cs-03",
+  "date": "2023-09",
+  "synthetic": true
+ },
+ {
+  "id": "rev-04",
+  "client_industry": "legal",
+  "rating": 5,
+  "text": "The review tool never sends anything without a lawyer approving it, which is exactly what our partners needed to hear. Clean audit trail. Great communicator.",
+  "project_ref": "cs-04",
+  "date": "2025-05",
+  "synthetic": true
+ },
+ {
+  "id": "rev-05",
+  "client_industry": "healthtech",
+  "rating": 4,
+  "text": "Solid, secure deployment and great throughput numbers. Documentation could have been ready a bit earlier, but the handover call covered everything.",
+  "project_ref": "cs-07",
+  "date": "2025-08",
+  "synthetic": true
+ },
+ {
+  "id": "rev-06",
+  "client_industry": "e-commerce",
+  "rating": 5,
+  "text": "Search finally understands what customers mean. Ran a proper A/B test instead of asking us to trust him, and the conversion lift paid for the project in a month.",
+  "project_ref": "cs-08",
+  "date": "2024-03",
+  "synthetic": true
+ }
+]

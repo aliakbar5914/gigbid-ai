@@ -1,0 +1,215 @@
+# GigBid v2: full local stack.
+#   docker compose up --build                 (from the repo root; the root docker-compose.yml includes this file)
+#   docker compose -f infra/docker-compose.yml up --build
+#   docker compose --profile open up --build  (adds Ollama for the open-model profile)
+#
+# Open http://localhost:8080 (nginx web) or http://localhost:8000 (API, which also serves the UI).
+# Secrets and app settings (tokens, GIGBID_LLM, keys) come from ../.env (copy .env.example).
+# Values that must be fixed inside compose (service URLs, DATABASE_URL, MCP transport) are set
+# under `environment:` and win over .env. POSTGRES_* use ${VAR:-gigbid} defaults.
+name: gigbid
+
+# ---------- shared pieces (YAML anchors) ----------
+x-python-build: &python-build
+  context: ..
+  dockerfile: infra/docker/Dockerfile.python
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://${POSTGRES_USER:-gigbid}:${POSTGRES_PASSWORD:-gigbid}@postgres:5432/${POSTGRES_DB:-gigbid}
+  REDIS_URL: redis://redis:6379/0
+  GIGSIM_BASE_URL: http://gigsim:8081
+  GIGBID_MCP_TRANSPORT: http
+  PORTFOLIO_MCP_URL: http://mcp-portfolio:8101/mcp
+  MARKETPLACE_MCP_URL: http://mcp-marketplace:8102/mcp
+  WORKSPACE_MCP_URL: http://mcp-workspace:8103/mcp
+  GIGBID_WEB_DIST: /app/apps/web/dist
+
+x-env-file: &env-file
+  - path: ../.env          # required: run `cp .env.example .env` in the repo root first
+    required: true
+
+x-python-service: &python-service
+  build: *python-build
+  image: gigbid-python:local
+  env_file: *env-file
+  restart: unless-stopped
+
+x-tcp-health: &tcp-health
+  interval: 10s
+  timeout: 5s
+  retries: 6
+  start_period: 20s
+
+services:
+  # ---------- data stores ----------
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gigbid}
+      POSTGRES_USER: ${POSTGRES_USER:-gigbid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gigbid}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # ---------- fake marketplace ----------
+  gigsim:
+    <<: *python-service
+    command: ["uvicorn", "gigsim.app:app", "--host", "0.0.0.0", "--port", "8081"]
+    ports:
+      - "8081:8081"
+    volumes:
+      - gigbid-data:/app/data/processed      # gigsim.sqlite lives here
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/v1/health', timeout=4)"]
+      <<: *tcp-health
+
+  # ---------- MCP servers (Streamable HTTP, path /mcp; internal network only) ----------
+  mcp-portfolio:
+    <<: *python-service
+    command: ["python", "-m", "mcp_servers.portfolio.server", "--http"]
+    environment:
+      <<: *app-env
+    expose: ["8101"]
+    volumes:
+      - gigbid-data:/app/data/processed
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8101), 3)"]
+      <<: *tcp-health
+
+  mcp-marketplace:
+    <<: *python-service
+    command: ["python", "-m", "mcp_servers.marketplace.server", "--http"]
+    environment:
+      <<: *app-env
+    expose: ["8102"]
+    volumes:
+      - gigbid-data:/app/data/processed
+    depends_on:
+      gigsim:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8102), 3)"]
+      <<: *tcp-health
+
+  mcp-workspace:
+    <<: *python-service
+    command: ["python", "-m", "mcp_servers.workspace.server", "--http"]
+    environment:
+      <<: *app-env
+    expose: ["8103"]
+    volumes:
+      - gigbid-data:/app/data/processed
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8103), 3)"]
+      <<: *tcp-health
+
+  # ---------- one-shot: create the reviewer user + persona, then exit ----------
+  seed:
+    <<: *python-service
+    command: ["python", "-m", "apps.api.seed"]
+    restart: "no"
+    environment:
+      <<: *app-env
+    volumes:
+      - gigbid-data:/app/data/processed
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  # ---------- app ----------
+  api:
+    <<: *python-service
+    command: ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *app-env
+    ports:
+      - "8000:8000"
+    volumes:
+      - gigbid-data:/app/data/processed
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      gigsim:
+        condition: service_healthy
+      mcp-portfolio:
+        condition: service_healthy
+      mcp-marketplace:
+        condition: service_healthy
+      mcp-workspace:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)"]
+      <<: *tcp-health
+
+  worker:
+    <<: *python-service
+    command: ["arq", "worker.tasks.WorkerSettings"]
+    environment:
+      <<: *app-env
+    volumes:
+      - gigbid-data:/app/data/processed
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      mcp-portfolio:
+        condition: service_healthy
+      mcp-marketplace:
+        condition: service_healthy
+      mcp-workspace:
+        condition: service_healthy
+    healthcheck:
+      disable: true          # no HTTP port; compose restarts it if the process exits
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.web
+    image: gigbid-web:local
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---------- open-model profile only: `docker compose --profile open up` ----------
+  # Then: docker compose exec ollama ollama pull qwen3:8b
+  # and set GIGBID_LLM=open, OPEN_LLM_BASE_URL=http://ollama:11434/v1 in .env.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["open"]
+    volumes:
+      - ollama:/root/.ollama
+    expose: ["11434"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  ollama:
+  gigbid-data:

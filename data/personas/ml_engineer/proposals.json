@@ -1,0 +1,246 @@
+[
+ {
+  "id": "prop-01",
+  "job_title": "RAG chatbot over our help-center articles",
+  "job_category": "ml_engineering",
+  "date": "2024-10",
+  "text": "Support bots fail when they answer confidently from the wrong article. For a B2B SaaS I built a pgvector + reranker assistant with a 300-question test set; grounded answers went from 62% to 88% and 31% of tickets were resolved from its drafts. I would start by building your golden question set with your support lead. Roughly how many articles and tickets do you have?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-01",
+   "repo-01",
+   "rev-01"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-02",
+  "job_title": "Fine-tune an open-source LLM to replace GPT-4 for document extraction",
+  "job_category": "ml_engineering",
+  "date": "2024-05",
+  "text": "If GPT-4 extraction is getting expensive, a QLoRA adapter on an 8B model is usually enough. For an insurtech I took 23-field claim extraction from 0.71 to 0.89 F1 and cut cost per 1,000 claims from $4.20 to $0.35. Do you already have labelled examples, or should we plan a short labelling sprint?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-02",
+   "rev-02"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-03",
+  "job_title": "Experienced AI developer needed",
+  "job_category": "ml_engineering",
+  "date": "2023-03",
+  "text": "Hello Sir, I am an expert in AI, ML, deep learning, NLP, computer vision, blockchain and web development with many years of experience. I have done many projects and I can do your work with 100% quality. Please check my profile and give me a chance.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-04",
+  "job_title": "Computer vision QA on a production line",
+  "job_category": "computer_vision",
+  "date": "2023-07",
+  "text": "Rare, small defects are the hard part of line inspection, not the model choice. I trained a YOLOv8 model for a bottler at 18,000 bottles an hour, running on a Jetson at 38 ms per frame; false rejects fell 40%. What is your line speed and how are rejects removed today?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-03",
+   "rev-03"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-05",
+  "job_title": "LangGraph agent with human approval for legal documents",
+  "job_category": "ml_engineering",
+  "date": "2025-03",
+  "text": "For legal work the key is that nothing leaves without a lawyer approving it. I built a LangGraph contract-review graph that drafts redlines, interrupts for approval and is checkpointed in Postgres, so reviews can resume the next day. Clause classification reached 0.93 accuracy. Which contract types would you start with?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-04",
+   "repo-02",
+   "rev-04"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-06",
+  "job_title": "MLOps engineer to productionize our models",
+  "job_category": "mlops",
+  "date": "2024-01",
+  "text": "Most of the pain is usually 'which model is live and how was it trained'. For a lending fintech I moved a notebook model into MLflow tracking and registry with SageMaker pipelines and GitHub Actions checks; retraining went from two days to 40 minutes. Where do your models run today?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-05"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-07",
+  "job_title": "Need ML expert ASAP",
+  "job_category": "ml_engineering",
+  "date": "2023-05",
+  "text": "Dear Hiring Manager, I have read your job post carefully and I am very interested. I am a highly skilled machine learning engineer and I guarantee on-time delivery. I am available to start right now. Looking forward to hearing from you.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-08",
+  "job_title": "Demand forecasting model for retail stores",
+  "job_category": "ml_engineering",
+  "date": "2022-09",
+  "text": "Forecasts only get used when the backtest is agreed up front. For a 64-store grocery chain I built a global LightGBM model for 210,000 store-product series; weighted MAPE went from 34% to 21% and fresh waste fell 17%. How far back does your sales history go?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-06"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-09",
+  "job_title": "Deploy Llama on our own servers with an API",
+  "job_category": "ml_engineering",
+  "date": "2025-06",
+  "text": "Self-hosting is mostly about throughput and guardrails around the model. I deployed a quantized model on vLLM behind a FastAPI gateway with per-tenant rate limits for a telehealth client: 41 concurrent summaries per GPU and p95 of 2.8 s. Which GPUs do you have available?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-07",
+   "repo-03",
+   "rev-05"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-10",
+  "job_title": "Semantic search for our product catalog",
+  "job_category": "ml_engineering",
+  "date": "2024-02",
+  "text": "Keyword search fails on intent queries like 'small sofa for an apartment'. I built Pinecone hybrid search for a 120,000-product store and validated it in an A/B test: zero-result searches fell from 11% to 2% and conversion rose 6.4%. What search engine are you using now?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-08",
+   "rev-06"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-11",
+  "job_title": "AI/ML developer for various projects",
+  "job_category": "ml_engineering",
+  "date": "2023-08",
+  "text": "Hi! I'm passionate about artificial intelligence and I have worked with Python, TensorFlow, PyTorch, Keras, OpenCV and many other tools. I can deliver high quality work at affordable rates. Kindly review my portfolio.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-03"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-12",
+  "job_title": "Extract data from scanned invoices",
+  "job_category": "ml_engineering",
+  "date": "2023-03",
+  "text": "Phone-photo invoices need layout-aware extraction plus a review queue for low-confidence fields. For a freight forwarder I used OCR with a fine-tuned LayoutLMv3; 78% of 3,000 weekly documents now go through untouched at 98.5% field accuracy. Which languages and document types do you receive?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-09"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-13",
+  "job_title": "Transcribe and summarize our podcast episodes automatically",
+  "job_category": "ml_engineering",
+  "date": "2024-07",
+  "text": "I run a Whisper + speaker diarization + LLM summary pipeline for a network with 35 episodes a week; turnaround went from two days to 25 minutes. Do you need the show notes pushed straight into your CMS?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-10"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-14",
+  "job_title": "Build a chatbot like ChatGPT for our website",
+  "job_category": "ml_engineering",
+  "date": "2023-04",
+  "text": "I am a chatbot expert and I can build a chatbot exactly like ChatGPT for your website using the latest AI technology. I have 5+ years experience. Contact me to discuss more.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-15",
+  "job_title": "Improve accuracy of our RAG system",
+  "job_category": "ml_engineering",
+  "date": "2025-01",
+  "text": "Before changing the model, I would measure: a small golden set usually shows whether the problem is retrieval or generation. On a help-desk assistant, hybrid search plus a cross-encoder reranker took grounded answers from 62% to 88%. Can you share ten questions it gets wrong?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-01",
+   "repo-01"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-16",
+  "job_title": "LLM engineer for AI startup (long-term)",
+  "job_category": "ml_engineering",
+  "date": "2024-11",
+  "text": "I have built RAG systems, agents, fine-tuned models and many other AI solutions. I am a fast learner and very hard working. I am confident I am the best fit for this role.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-01",
+   "cs-04"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-17",
+  "job_title": "Multi-agent workflow for processing purchase orders",
+  "job_category": "ml_engineering",
+  "date": "2025-04",
+  "text": "Purchase-order agents need a human checkpoint before anything is booked. My LangGraph contract-review graph pauses for approval, is checkpointed in Postgres and logs every tool call for audit, which maps well to PO approvals. Which ERP should the agent write to?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-04",
+   "repo-02"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-18",
+  "job_title": "Object detection model for retail shelves",
+  "job_category": "computer_vision",
+  "date": "2023-10",
+  "text": "I trained a YOLOv8 defect detector with tiled crops for small objects and deployed it to a Jetson via ONNX and TensorRT. Shelf gaps are a similar small-object problem. How many store photos do you have labelled?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-03"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-19",
+  "job_title": "Data scientist / ML engineer - quick task",
+  "job_category": "ml_engineering",
+  "date": "2022-11",
+  "text": "Greetings! I am a top rated data scientist with expertise in all areas of machine learning. Your project is very easy for me and I can finish it in 1 day. Please message me.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-20",
+  "job_title": "Python developer for AI integration",
+  "job_category": "ml_engineering",
+  "date": "2024-03",
+  "text": "I can integrate OpenAI, Claude or any other model into your app. I have experience with APIs and Python. Let me know when we can start.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-07"
+  ],
+  "synthetic": true
+ }
+]

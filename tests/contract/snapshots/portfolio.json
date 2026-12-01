@@ -1,0 +1,1082 @@
+{
+ "get_case_study": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "id": {
+     "pattern": "^[\\w-]{2,40}$",
+     "title": "Id",
+     "type": "string"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "title": "get_case_studyArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "client_industry": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Client Industry"
+    },
+    "date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Date"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "skills": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Skills",
+     "type": "array"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "type": {
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "type",
+    "text"
+   ],
+   "title": "Item",
+   "type": "object"
+  }
+ },
+ "get_repo": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "id": {
+     "pattern": "^[\\w-]{2,40}$",
+     "title": "Id",
+     "type": "string"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "title": "get_repoArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "client_industry": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Client Industry"
+    },
+    "date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Date"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "skills": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Skills",
+     "type": "array"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "type": {
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "type",
+    "text"
+   ],
+   "title": "Item",
+   "type": "object"
+  }
+ },
+ "grade_requirement": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "job_title": {
+     "default": "",
+     "maxLength": 300,
+     "title": "Job Title",
+     "type": "string"
+    },
+    "k": {
+     "default": 3,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "K",
+     "type": "integer"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    },
+    "requirement": {
+     "description": "A requirement, a question or a whole job post",
+     "maxLength": 2000,
+     "minLength": 3,
+     "title": "Requirement",
+     "type": "string"
+    }
+   },
+   "required": [
+    "requirement"
+   ],
+   "title": "grade_requirementArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Evidence": {
+     "properties": {
+      "client_industry": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Client Industry"
+      },
+      "date": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Date"
+      },
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "score": {
+       "title": "Score",
+       "type": "number"
+      },
+      "snippet": {
+       "title": "Snippet",
+       "type": "string"
+      },
+      "source": {
+       "title": "Source",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "type": {
+       "enum": [
+        "case_study",
+        "repo",
+        "review",
+        "cv"
+       ],
+       "title": "Type",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "source",
+      "snippet",
+      "score"
+     ],
+     "title": "Evidence",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "best_score": {
+     "title": "Best Score",
+     "type": "number"
+    },
+    "evidence_ids": {
+     "description": "Only these ids may back a claim; empty = do not claim this requirement",
+     "items": {
+      "type": "string"
+     },
+     "title": "Evidence Ids",
+     "type": "array"
+    },
+    "items": {
+     "items": {
+      "$ref": "#/$defs/Evidence"
+     },
+     "title": "Items",
+     "type": "array"
+    },
+    "requeried": {
+     "title": "Requeried",
+     "type": "boolean"
+    },
+    "requirement": {
+     "title": "Requirement",
+     "type": "string"
+    },
+    "strength": {
+     "enum": [
+      "strong",
+      "partial",
+      "none"
+     ],
+     "title": "Strength",
+     "type": "string"
+    }
+   },
+   "required": [
+    "requirement",
+    "strength",
+    "evidence_ids",
+    "best_score",
+    "requeried",
+    "items"
+   ],
+   "title": "RequirementGrade",
+   "type": "object"
+  }
+ },
+ "list_skills": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    }
+   },
+   "title": "list_skillsArguments",
+   "type": "object"
+  },
+  "output": null
+ },
+ "search_case_studies": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "k": {
+     "default": 3,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "K",
+     "type": "integer"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    },
+    "query": {
+     "description": "A requirement, a question or a whole job post",
+     "maxLength": 2000,
+     "minLength": 3,
+     "title": "Query",
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "title": "search_case_studiesArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Evidence": {
+     "properties": {
+      "client_industry": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Client Industry"
+      },
+      "date": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Date"
+      },
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "score": {
+       "title": "Score",
+       "type": "number"
+      },
+      "snippet": {
+       "title": "Snippet",
+       "type": "string"
+      },
+      "source": {
+       "title": "Source",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "type": {
+       "enum": [
+        "case_study",
+        "repo",
+        "review",
+        "cv"
+       ],
+       "title": "Type",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "source",
+      "snippet",
+      "score"
+     ],
+     "title": "Evidence",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "items": {
+     "items": {
+      "$ref": "#/$defs/Evidence"
+     },
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "EvidenceList",
+   "type": "object"
+  }
+ },
+ "search_evidence": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "k": {
+     "default": 5,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "K",
+     "type": "integer"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    },
+    "requirement": {
+     "description": "A requirement, a question or a whole job post",
+     "maxLength": 2000,
+     "minLength": 3,
+     "title": "Requirement",
+     "type": "string"
+    },
+    "types": {
+     "anyOf": [
+      {
+       "items": {
+        "enum": [
+         "case_study",
+         "repo",
+         "review",
+         "cv"
+        ],
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Optional filter on evidence type",
+     "title": "Types"
+    }
+   },
+   "required": [
+    "requirement"
+   ],
+   "title": "search_evidenceArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Evidence": {
+     "properties": {
+      "client_industry": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Client Industry"
+      },
+      "date": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Date"
+      },
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "score": {
+       "title": "Score",
+       "type": "number"
+      },
+      "snippet": {
+       "title": "Snippet",
+       "type": "string"
+      },
+      "source": {
+       "title": "Source",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "type": {
+       "enum": [
+        "case_study",
+        "repo",
+        "review",
+        "cv"
+       ],
+       "title": "Type",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "source",
+      "snippet",
+      "score"
+     ],
+     "title": "Evidence",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "items": {
+     "items": {
+      "$ref": "#/$defs/Evidence"
+     },
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "EvidenceList",
+   "type": "object"
+  }
+ },
+ "search_past_proposals": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "k": {
+     "default": 3,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "K",
+     "type": "integer"
+    },
+    "outcome": {
+     "anyOf": [
+      {
+       "enum": [
+        "won",
+        "replied",
+        "ignored"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Outcome"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    },
+    "query": {
+     "description": "A requirement, a question or a whole job post",
+     "maxLength": 2000,
+     "minLength": 3,
+     "title": "Query",
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "title": "search_past_proposalsArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Proposal": {
+     "properties": {
+      "evidence_refs": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "title": "Evidence Refs",
+       "type": "array"
+      },
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "job_category": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Job Category"
+      },
+      "job_title": {
+       "title": "Job Title",
+       "type": "string"
+      },
+      "outcome": {
+       "enum": [
+        "won",
+        "replied",
+        "ignored"
+       ],
+       "title": "Outcome",
+       "type": "string"
+      },
+      "text": {
+       "title": "Text",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "job_title",
+      "outcome",
+      "text"
+     ],
+     "title": "Proposal",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "proposals": {
+     "items": {
+      "$ref": "#/$defs/Proposal"
+     },
+     "title": "Proposals",
+     "type": "array"
+    }
+   },
+   "required": [
+    "proposals"
+   ],
+   "title": "ProposalList",
+   "type": "object"
+  }
+ },
+ "search_repos": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "k": {
+     "default": 3,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "K",
+     "type": "integer"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    },
+    "query": {
+     "description": "A requirement, a question or a whole job post",
+     "maxLength": 2000,
+     "minLength": 3,
+     "title": "Query",
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "title": "search_reposArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Evidence": {
+     "properties": {
+      "client_industry": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Client Industry"
+      },
+      "date": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Date"
+      },
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "score": {
+       "title": "Score",
+       "type": "number"
+      },
+      "snippet": {
+       "title": "Snippet",
+       "type": "string"
+      },
+      "source": {
+       "title": "Source",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "type": {
+       "enum": [
+        "case_study",
+        "repo",
+        "review",
+        "cv"
+       ],
+       "title": "Type",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "source",
+      "snippet",
+      "score"
+     ],
+     "title": "Evidence",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "items": {
+     "items": {
+      "$ref": "#/$defs/Evidence"
+     },
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "EvidenceList",
+   "type": "object"
+  }
+ },
+ "search_reviews": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "k": {
+     "default": 2,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "K",
+     "type": "integer"
+    },
+    "persona": {
+     "anyOf": [
+      {
+       "pattern": "^[\\w-]{2,40}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Persona id; omit for the default profile",
+     "title": "Persona"
+    },
+    "query": {
+     "description": "A requirement, a question or a whole job post",
+     "maxLength": 2000,
+     "minLength": 3,
+     "title": "Query",
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "title": "search_reviewsArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Evidence": {
+     "properties": {
+      "client_industry": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Client Industry"
+      },
+      "date": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Date"
+      },
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "score": {
+       "title": "Score",
+       "type": "number"
+      },
+      "snippet": {
+       "title": "Snippet",
+       "type": "string"
+      },
+      "source": {
+       "title": "Source",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "type": {
+       "enum": [
+        "case_study",
+        "repo",
+        "review",
+        "cv"
+       ],
+       "title": "Type",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "source",
+      "snippet",
+      "score"
+     ],
+     "title": "Evidence",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "items": {
+     "items": {
+      "$ref": "#/$defs/Evidence"
+     },
+     "title": "Items",
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "title": "EvidenceList",
+   "type": "object"
+  }
+ }
+}

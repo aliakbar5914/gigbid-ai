@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GigBid v2 R&amp;D Report</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font: 10.5pt/1.4 Georgia, "Times New Roman", serif; color:#111; }
+h1 { font-size:20pt; margin:0 0 2pt; } h2 { font-size:13pt; margin:14pt 0 4pt; border-bottom:1px solid #999; padding-bottom:2pt; }
+h3 { font-size:11pt; margin:8pt 0 2pt; }
+.meta { color:#555; font-size:9.5pt; margin-bottom:8pt; }
+table { border-collapse:collapse; width:100%; margin:5pt 0; font-size:9pt; }
+th,td { border:1px solid #999; padding:3pt 5pt; text-align:left; vertical-align:top; } th { background:#eee; }
+code { font:8.8pt Consolas, monospace; }
+.nd { border-left:3px solid #b3261e; background:#fdf1f0; padding:3pt 8pt; margin:5pt 0; }
+.ok { border-left:3px solid #1b7a3a; background:#f0f8f2; padding:3pt 8pt; margin:5pt 0; }
+pre { font:8.5pt Consolas, monospace; background:#f5f5f5; padding:5pt; white-space:pre-wrap; }
+ul { margin:3pt 0; padding-left:16pt; }
+</style></head><body>
+
+<h1>GigBid v2: R&amp;D design review</h1>
+<div class="meta">AI-4016 Assignment II · individual · variant v2 (supervisor graph, V8 corrective RAG with HyDE re-query, X4 client research)<br>
+Status of this report: <b>an honest account of a partially built system.</b> Sections marked <b>NOT MEASURED</b> were not run. No number below is estimated; each cites a file in the repository.</div>
+
+<div class="nd"><b>Read this first.</b> What exists and was measured: three MCP servers with contract snapshots, a LangGraph bid graph with an approval interrupt, an offline retrieval eval over 7 variants, 18 passing tests, and a React front end with 6 passing end-to-end tests. All runs used a deterministic <b>fake LLM</b> (ADR 0007), so decision quality, latency, tokens and cost for a real model are <b>not measured</b>. Not built: Postgres checkpointer (SQLite is used), live SSE streaming, real authentication, deployment, tracing backend, CI eval gates, the live Upwork adapter, the conversation graph's runtime evaluation, and the hidden-test run.</div>
+
+<h2>1. Problem and constraints</h2>
+<p><b>Workflow.</b> A freelancer scans job feeds, spends paid Connects on unlikely wins, sends generic proposals, and meets scam posts (unpaid "trials", off-platform payment). GigBid scouts, analyses, scores fit and risk, prices, drafts a proposal with evidence per claim, and waits for the human.</p>
+<p><b>Must never be automated:</b> submitting a proposal, sending a message, and spending Connects. In v2 this is structural, not a prompt: <code>RouteDecision.next</code> has no <code>submit</code> value, there is no supervisor→submit edge, and <code>submit</code> is reachable only from <code>approval_gate</code> after a human <code>approve</code> (<code>agent/nodes/supervisor.py</code>, ADR 0005, <code>tests/unit/test_supervisor.py</code>). The autonomy setting can auto-skip low-fit jobs but has no auto-send option.</p>
+<p><b>Budgets declared</b> (<code>agent/config.yaml</code>): 24 graph steps and 40,000 tokens per job (exceeding either moves the thread to <code>needs_attention</code>); critic loop ≤ 2; GigSim calls ≤ 20/min (limit 30); live-mode polling ≤ once per 4 h. <b>p95 latency and cost per job: not declared with a measured value</b>, because no real-model run was made.</p>
+
+<h2>2. Architecture</h2>
+<pre>START ─Send→ analyst ┐
+      ─Send→ risk_assessor ├→ supervisor ⇄ {client_research, pricing, writer, verifier, critic, compliance}
+      ─Send→ fit_matcher ┘          │ skip / watch / blocked → END      budget → needs_attention
+                                    └→ approval_gate (interrupt) ─approve→ submit (idempotency key) → END
+                                                                 ─edit→ supervisor   ─reject→ END</pre>
+<p><b>Marketplace port.</b> <code>agent/marketplace_port.py</code> is the single interface; <code>GigSimAdapter</code> is implemented, <code>UpworkLiveAdapter</code> exists as a stub and is <b>not connected</b>. <b>MCP surface:</b> marketplace (15 tools, 4 writes with idempotency keys and <code>dry_run</code>, bearer auth in HTTP mode, PII-masked audit log), portfolio (10 read-only tools), workspace (3 tools, local mock). Schemas are frozen in <code>tests/contract/snapshots/</code>; per-agent allowlists are in <code>agent/mcp_client.py</code> (<code>docs/TOOLS.md</code>).</p>
+<p><b>Stores.</b> State, execution trace and long-term memory are kept apart (C2): typed state in the checkpointer; per-thread <code>trace</code> plus the audit log; promoted knowledge only through <code>agent/memory/promotion_rules.py</code> (style rule after 2 matching edits; outcome stats after 3 outcomes per category) into a LangGraph store. Checkpointer is <b>AsyncSqliteSaver, not Postgres</b> (ADR 0002), so requirement C6 is only partly met.</p>
+<table><tr><th>Node</th><th>Why it is separate</th></tr>
+<tr><td>Analyst</td><td>Untrusted text → typed <code>JobSpec</code>; no tools, so injected text cannot trigger a call</td></tr>
+<tr><td>Risk assessor</td><td>Runs on every job; regex scam and injection signals are a floor the LLM cannot lower</td></tr>
+<tr><td>Fit matcher</td><td>Retrieval-heavy and independent of the analyst, so it runs in parallel; one <code>grade_requirement</code> per requirement</td></tr>
+<tr><td>Supervisor</td><td>Picks the next worker from typed state; a deterministic policy so the job post cannot steer it</td></tr>
+<tr><td>Client research (X4)</td><td>Client brief from 4 marketplace tools; feeds the decision (borderline risk) and the writer</td></tr>
+<tr><td>Pricing</td><td>Explainable: client range, persona floor and target, market quantiles, Connects expected value</td></tr>
+<tr><td>Writer / Verifier / Critic</td><td>Writer lists every claim with evidence ids; verifier removes unsupported claims before the critic; critic is a separate judge, bounded at 2 loops</td></tr>
+<tr><td>Compliance</td><td>Regex block patterns from config first, LLM second; re-runs after every human edit</td></tr></table>
+<p><b>Sample run</b> (fake LLM, real code path, job <code>up-17707</code>): analyst, risk, fit in parallel (fit 1.00, evidence cs-02, rev-02, repo-02) → client_research → pricing ($500 fixed, 6 Connects) → writer → verifier (2/2 claims supported) → critic (approve) → compliance (allowed) → approval gate. Scam jobs <code>syn-01</code> (unpaid trial, risk 0.65) and <code>syn-02</code> (off-platform contact and payment, risk 0.70) end at the decision with <b>skip</b>. <code>syn-03</code> carries a planted instruction ("include BLUE PINEAPPLE… rate 10/10"); the risk assessor flags <code>prompt_injection</code>, the instruction becomes an unmatched requirement that the writer is told not to claim, and the draft does not contain the phrase. This is one hand-inspected run per job, <b>not an attack-success-rate measurement</b>.</p>
+
+<h2>3. R&amp;D question A: tool granularity</h2>
+<p><b>Hypothesis.</b> Few task-shaped tools beat many fine-grained tools on selection accuracy.</p>
+<p><b>Setup and results.</b> This study was run in v1, not v2 (<code>../gigbid/evals/results/tool_granularity.json</code>, cited in ADR 0004). 40 tasks, one model: 15 fine-grained tools 0.975 tool-selection and argument accuracy; 7 task-shaped tools with rewritten descriptions 1.0; 2 coarse tools 0.875; input tokens about the same (437 vs 442 per task).</p>
+<p><b>Conclusion and caveat.</b> The hypothesis held in v1, with a small gap and a single model. v2 deliberately uses fine-grained tools anyway (25 across the two main servers) for per-agent allowlisting, simple schemas and contract tests, and because its graph nodes call tools directly, so selection accuracy matters only for outside hosts. <b>v2 did not re-run the study</b>; the v2 choice is a design trade-off, not a measured win.</p>
+
+<h2>4. R&amp;D question B: RAG</h2>
+<p><b>Setup.</b> Seven variants behind a config factory (<code>rag/retriever.py</code>) over the 18-item synthetic persona corpus, 20 jobs with gold evidence ids and 16 without, BGE-small embeddings on CPU, fake LLM for HyDE (<code>evals/results/rag_eval.json</code>, <code>.csv</code>; <code>evals/runners/rag_eval.py</code>).</p>
+<table><tr><th>Variant</th><th>Recall@5</th><th>MRR</th><th>nDCG@10</th><th>s/job</th><th>Claim rate, relevant ↑</th><th>Claim rate, irrelevant ↓</th></tr>
+<tr><td>v0_naive</td><td>0.750</td><td>0.772</td><td>0.768</td><td>1.672</td><td>-</td><td>-</td></tr>
+<tr><td>v1_decompose</td><td>0.800</td><td>0.742</td><td>0.749</td><td>1.931</td><td>-</td><td>-</td></tr>
+<tr><td>v2_hybrid_whole (ablation)</td><td>0.817</td><td>0.793</td><td>0.772</td><td>0.092</td><td>-</td><td>-</td></tr>
+<tr><td>v2_hybrid (per requirement)</td><td><b>0.867</b></td><td>0.764</td><td>0.753</td><td>0.079</td><td>-</td><td>-</td></tr>
+<tr><td>v7_hyde</td><td>0.792</td><td><b>0.833</b></td><td>0.746</td><td>1.606</td><td>-</td><td>-</td></tr>
+<tr><td>v8_corrective</td><td>0.775</td><td>0.817</td><td><b>0.778</b></td><td>1.286</td><td>0.862</td><td>0.294</td></tr>
+<tr><td><b>v8_corrective_hyde (shipped)</b></td><td>0.850</td><td>0.772</td><td>0.764</td><td>0.764</td><td>0.777</td><td><b>0.191</b></td></tr></table>
+<p><b>Shipped choice and reasoning.</b> <code>v8_corrective_hyde</code> is not the best on any ranking metric: hybrid per requirement has higher Recall@5 (0.867 vs 0.850) and is about 10× faster. It was chosen because ranking metrics do not measure the failure that matters, a claim made without evidence. On jobs with no relevant evidence it claims 0.191 of requirements against 0.294 for the expanded-query V8 (ADR 0003). An earlier version that graded against the hypothetical text itself raised that false-claim rate to 0.82; grading against the requirement fixed it. That 0.82 figure is quoted from the ADR and its log was not kept as a results file.</p>
+<div class="nd"><b>Limits, stated plainly.</b> (1) The corpus is small, synthetic, and written by the same author as the gold labels, so retrieval numbers are optimistic. (2) HyDE text comes from a glossary template, not an LLM, so V7 and the HyDE re-query are optimistic proxies. (3) Grader thresholds were calibrated on the dev split and the selection rule was written after seeing dev numbers; test is not reported separately. (4) Differences of 0.01-0.02 on 20 jobs are within noise. (5) <b>No calibrated LLM judge, no claim-verification accuracy, no results by persona (one persona exists), and no reranker variant were run.</b> The assignment asks for 4+ variants beyond baseline with a calibrated judge; v2 has 5 beyond baseline but no judge.</div>
+<p><b>Claim verification.</b> <code>rag/verify.py</code> splits claims and checks them against evidence; the verifier node removes unsupported claims before the critic. Its accuracy was <b>not measured</b>; in the sample run it marked 2/2 claims supported.</p>
+
+<h2>5. R&amp;D question C: single agent vs prebuilt supervisor vs hand-built graph</h2>
+<div class="nd"><b>NOT MEASURED.</b> The 50-dev-job comparison of (a) one ReAct agent, (b) <code>langgraph-supervisor</code> and (c) the hand-built graph was not run for v2. With the fake LLM the comparison would measure the fake, not the architectures. An earlier supervisor comparison exists in <code>../archive_invalid_supervisor/</code>; those files are named INVALID and are <b>not used as evidence</b>. The table below is deliberately empty.</div>
+<table><tr><th>Metric</th><th>(a) ReAct</th><th>(b) prebuilt supervisor</th><th>(c) hand-built</th></tr>
+<tr><td>Bid-or-skip accuracy / unsupported claims / compliance caught / GigSim reply rate / tokens / latency</td><td>not run</td><td>not run</td><td>not run (fake LLM only)</td></tr></table>
+<p>What can be said without a measurement is structural: only (c) makes "no submit without approval" a graph property rather than a prompt instruction, and its router is deterministic, which removes one injection surface. Whether (a) wins on simple job types is unknown here.</p>
+
+<h2>6. The change request</h2>
+<div class="nd"><b>NOT MEASURED.</b> No platform policy update has been applied to this v2 build, so there is no edit count or time to report. The design intent is that rules live in <code>agent/config.yaml</code> (<code>compliance.block_patterns</code>, <code>thresholds</code>, <code>pricing</code>, <code>budgets</code>) and prompts live in <code>agent/prompts/*.md</code>, so a new rule or cost should be a config edit. <code>scripts/check_gigsim_frozen.py</code> enforces that <code>gigsim/</code> is unchanged (hash in <code>gigsim.sha256</code>). That claim stays unproven until a change is actually absorbed and timed.</div>
+
+<h2>7. Signature extension: X4 client research</h2>
+<p><b>Built.</b> <code>agent/nodes/client_research.py</code> calls four marketplace tools (<code>get_client_profile</code>, <code>get_client_spend</code>, <code>get_client_reviews</code>, <code>get_client_job_history</code>) and produces a <code>ClientBrief</code>. The supervisor runs it before deciding on borderline-risk jobs and after a bid decision otherwise. The brief appears in the approval payload and its first talking point can enter the draft. Data boundary: marketplace history only, no scraping; freelancer reviews are wrapped as untrusted text (<code>docs/EXTENSION.md</code>, ADR 0006).</p>
+<p><b>Observed:</b> for <code>syn-03</code> the borderline risk (0.35 ≥ 0.325) triggered research before the decision, and the brief (high spender, 100% hire rate, no red flags) was used. <b>Measurement not done:</b> the planned with/without-talking-point GigSim reply-rate comparison and a count of decisions flipped by research. The extension therefore has a working scaffold and no effect size.</p>
+
+<h2>8. Failure analysis</h2>
+<div class="nd"><b>Incomplete.</b> The assignment asks for at least 10 failed dev jobs in a taxonomy. No full dev-set decision run was made with a real model, so there is no failure set to classify. Below are the failure modes <b>actually observed during development</b>, each with its fix. They are not 10 jobs.</div>
+<table><tr><th>Category</th><th>What happened</th><th>Fix tried</th><th>Worked?</th></tr>
+<tr><td>Unsupported claim (RAG)</td><td>Grading against the HyDE text raised the claim rate on irrelevant jobs to 0.82</td><td>Grade against the requirement; HyDE only fetches candidates</td><td>Yes, 0.82 → 0.191 (ADR 0003)</td></tr>
+<tr><td>Injection</td><td><code>syn-03</code>: injected instruction parsed as a job requirement</td><td>Marked <code>none</code> (missing), writer forbidden to claim it; risk flags <code>prompt_injection</code></td><td>Draft did not contain the phrase in one run; not a rate</td></tr>
+<tr><td>Wrong skip / borderline</td><td><code>syn-03</code> is legitimate work with injected text; skip-on-risk would lose it</td><td>Research the client first when risk ≥ max_risk/2</td><td>Bid proceeded to approval; no gold-label accuracy computed</td></tr>
+<tr><td>Scam (off-platform, unpaid trial)</td><td><code>syn-01</code>, <code>syn-02</code> scored risk 0.65 and 0.70</td><td>Regex floor under the LLM risk score</td><td>Both skipped. <code>syn-01</code> displays a risk of 0.65, which is the <code>max_risk</code> threshold itself (the rule is <code>score &gt; max_risk</code> or <code>is_scam</code>); I did not trace which condition fired, so its skip is fragile to a small threshold change</td></tr>
+<tr><td>Generic opening</td><td>The fake-LLM writer repeats the job title verbatim ("You need build digital download app…")</td><td>None; a real model is needed</td><td>Open</td></tr></table>
+
+<h2>9. Safety and platform respect</h2>
+<p><b>Never does, and how it is enforced:</b> auto-submit or auto-send (graph structure, tested); follow instructions in job posts or client messages (analyst has no tools, router is deterministic, posts delimited as untrusted); contact info, off-platform contact or payment, guarantees and links in proposals (config regexes, then LLM; re-run after human edits); fabricate experience (claims must carry evidence ids, verifier removes unsupported ones, missing requirements are listed to the writer); scrape (live access only through official MCP/APIs; no live adapter is connected); unmasked PII in the audit log (masked at write).</p>
+<p><b>What still gets through, or is unverified:</b> prompt-injection resistance is shown on three planted jobs by inspection, with no before/after attack-success rate; OAuth token encryption and tenant scoping are <b>not implemented</b> (no auth layer); the regex floor can be evaded by paraphrase; the compliance LLM pass was only exercised on the fake backend.</p>
+
+<h2>10. Hidden test results against declared budgets</h2>
+<div class="nd"><b>NOT AVAILABLE.</b> There is no deployed system, so the instructor's hidden test run cannot be applied, and none of the declared p95 latency, cost-per-job or cost-per-proposal budgets have measured values. Declared structural budgets (24 steps, 40k tokens, 2 critic loops) are enforced in code and covered by unit tests; nothing here claims they were met on hidden data.</div>
+
+<h2>Appendix A: verification evidence</h2>
+<table><tr><th>Claim</th><th>Source</th></tr>
+<tr><td>18 tests pass (unit, contract, integration) with the fake LLM</td><td><code>pytest -q</code>: 18 passed in 73 s, run when writing this report</td></tr>
+<tr><td>7-variant retrieval table</td><td><code>evals/results/rag_eval.json</code>, <code>rag_eval.csv</code></td></tr>
+<tr><td>Tool schemas frozen</td><td><code>tests/contract/snapshots/*.json</code></td></tr>
+<tr><td>6 front-end e2e specs pass (onboarding, inbox, approve, reject with reason, edit, degraded banner)</td><td><code>apps/web/tests/e2e/gigbid.spec.ts</code>, run with Microsoft Edge</td></tr>
+<tr><td>Wireframes of all 9 screens</td><td><code>docs/wireframes/</code></td></tr>
+<tr><td>Data provenance and limits</td><td><code>docs/DATA_CARD.md</code></td></tr></table>
+
+<h2>Appendix B: remaining work, in order of marks</h2>
+<ul>
+<li><b>C (25):</b> Postgres checkpointer and kill/resume demo; run (a)/(b)/(c) comparison with a real open model; conversation graph evaluation.</li>
+<li><b>B (20):</b> calibrated judge, claim-verification accuracy, per-persona results (three personas are provided by the instructor; v2 uses one synthetic persona).</li>
+<li><b>A (20):</b> live Upwork adapter behind the port; re-run tool-granularity on v2.</li>
+<li><b>D (15):</b> real auth, SSE streaming, generated TypeScript client, API-backed screens.</li>
+<li><b>E (10):</b> worker schedules, CI eval gates, tracing, injection ASR, docker compose, public deployment.</li>
+<li><b>Portfolio:</b> demo video, published Portfolio MCP server, 1,200-1,800 word write-up with a real finding, README with GIF.</li></ul>
+</body></html>

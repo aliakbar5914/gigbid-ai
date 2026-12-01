@@ -1,0 +1,2704 @@
+{
+ "split": "all",
+ "llm_backend": "fake (deterministic HyDE), 0 paid calls",
+ "embeddings": "BAAI/bge-small-en-v1.5 (fastembed, CPU)",
+ "n_jobs_with_gold_evidence": 20,
+ "n_jobs_without_gold_evidence": 16,
+ "best_by_recall@5": "v2_hybrid",
+ "variants": {
+  "v0_naive": {
+   "n_jobs": 20,
+   "recall@5": 0.75,
+   "mrr": 0.772,
+   "ndcg@10": 0.768,
+   "secs_per_job": 1.672
+  },
+  "v1_decompose": {
+   "n_jobs": 20,
+   "recall@5": 0.8,
+   "mrr": 0.742,
+   "ndcg@10": 0.749,
+   "secs_per_job": 1.931
+  },
+  "v2_hybrid_whole": {
+   "n_jobs": 20,
+   "recall@5": 0.817,
+   "mrr": 0.793,
+   "ndcg@10": 0.772,
+   "secs_per_job": 0.092
+  },
+  "v2_hybrid": {
+   "n_jobs": 20,
+   "recall@5": 0.867,
+   "mrr": 0.764,
+   "ndcg@10": 0.753,
+   "secs_per_job": 0.079
+  },
+  "v7_hyde": {
+   "n_jobs": 20,
+   "recall@5": 0.792,
+   "mrr": 0.833,
+   "ndcg@10": 0.746,
+   "secs_per_job": 1.606
+  },
+  "v8_corrective": {
+   "n_jobs": 20,
+   "recall@5": 0.775,
+   "mrr": 0.817,
+   "ndcg@10": 0.778,
+   "secs_per_job": 1.286,
+   "claim_rate_relevant": 0.862,
+   "claim_rate_irrelevant": 0.294
+  },
+  "v8_corrective_hyde": {
+   "n_jobs": 20,
+   "recall@5": 0.85,
+   "mrr": 0.772,
+   "ndcg@10": 0.764,
+   "secs_per_job": 0.764,
+   "claim_rate_relevant": 0.777,
+   "claim_rate_irrelevant": 0.191
+  }
+ },
+ "per_job": [
+  {
+   "variant": "v0_naive",
+   "job_id": "up-26930",
+   "top5": [
+    "cs-07",
+    "cs-04",
+    "cs-05",
+    "cv",
+    "cs-03"
+   ],
+   "gold": [
+    "cs-07"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-33683",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cs-02",
+    "cv"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9325210919548239
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-17707",
+   "top5": [
+    "cs-02",
+    "cv",
+    "repo-02",
+    "rev-02",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02",
+    "rev-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.9060254355346823
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-29622",
+   "top5": [
+    "cs-06",
+    "cv",
+    "cs-01",
+    "repo-02",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-06"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-38289",
+   "top5": [
+    "cs-08",
+    "cs-07",
+    "cs-04",
+    "cv",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-31732",
+   "top5": [
+    "repo-02",
+    "cs-02",
+    "cs-03",
+    "rev-02",
+    "repo-03"
+   ],
+   "gold": [
+    "cs-01"
+   ],
+   "n_req": 4,
+   "recall@5": 0.0,
+   "mrr": 0.16666666666666666,
+   "ndcg@10": 0.3562071871080222
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-27902",
+   "top5": [
+    "cs-05",
+    "cv",
+    "cs-07",
+    "cs-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-16304",
+   "top5": [
+    "cs-04",
+    "rev-04",
+    "cv",
+    "cs-03",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-04",
+    "rev-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-36685",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-06",
+    "rev-04",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-06",
+    "cs-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5249810332008933
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-19813",
+   "top5": [
+    "cv",
+    "cs-04",
+    "rev-04",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-01",
+    "cs-06"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.5012658353418871
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-17835",
+   "top5": [
+    "cs-04",
+    "cv",
+    "cs-03",
+    "rev-04",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-03232",
+   "top5": [
+    "cs-08",
+    "cs-03",
+    "repo-03",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-08",
+    "rev-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.7903864795495061
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-13341",
+   "top5": [
+    "cv",
+    "cs-01",
+    "rev-04",
+    "cs-04",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.2,
+   "ndcg@10": 0.38685280723454163
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "up-15010",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-01",
+    "rev-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5249810332008933
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "syn-01",
+   "top5": [
+    "cs-01",
+    "repo-01",
+    "cv",
+    "cs-06",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "syn-02",
+   "top5": [
+    "cs-02",
+    "cs-06",
+    "cs-01",
+    "repo-02",
+    "cv"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.8772153153380493
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "syn-03",
+   "top5": [
+    "repo-01",
+    "cs-01",
+    "cv",
+    "cs-06",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01",
+    "rev-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7653606369886217
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "syn-04",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cs-02",
+    "cv"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9010126104210695
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "syn-05",
+   "top5": [
+    "cs-06",
+    "cv",
+    "cs-01",
+    "cs-04",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 4,
+   "recall@5": 0.0,
+   "mrr": 0.16666666666666666,
+   "ndcg@10": 0.3562071871080222
+  },
+  {
+   "variant": "v0_naive",
+   "job_id": "syn-06",
+   "top5": [
+    "cs-05",
+    "cs-03",
+    "rev-05",
+    "cs-06",
+    "cv"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.9197207891481876
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-26930",
+   "top5": [
+    "cs-07",
+    "rev-04",
+    "rev-03",
+    "cs-04",
+    "cv"
+   ],
+   "gold": [
+    "cs-07"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-33683",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cv",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9325210919548239
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-17707",
+   "top5": [
+    "cs-02",
+    "rev-02",
+    "repo-02",
+    "cs-03",
+    "rev-04"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02",
+    "rev-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-29622",
+   "top5": [
+    "cv",
+    "rev-04",
+    "cs-04",
+    "repo-02",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-06"
+   ],
+   "n_req": 3,
+   "recall@5": 0.0,
+   "mrr": 0.14285714285714285,
+   "ndcg@10": 0.3333333333333333
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-38289",
+   "top5": [
+    "cs-08",
+    "cs-07",
+    "cs-03",
+    "cs-04",
+    "cv"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-31732",
+   "top5": [
+    "repo-02",
+    "cs-03",
+    "cs-01",
+    "cs-02",
+    "rev-02"
+   ],
+   "gold": [
+    "cs-01"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-27902",
+   "top5": [
+    "cs-05",
+    "cv",
+    "cs-07",
+    "cs-04",
+    "cs-03"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-16304",
+   "top5": [
+    "cs-04",
+    "rev-04",
+    "rev-03",
+    "cs-03",
+    "cv"
+   ],
+   "gold": [
+    "cs-04",
+    "rev-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-36685",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-06",
+    "cs-07",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-06",
+    "cs-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5437713091520254
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-19813",
+   "top5": [
+    "cv",
+    "cs-06",
+    "cs-04",
+    "rev-04",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-01",
+    "cs-06"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6240505200038379
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-17835",
+   "top5": [
+    "cs-04",
+    "cv",
+    "rev-04",
+    "cs-06",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-03232",
+   "top5": [
+    "cs-08",
+    "cs-03",
+    "repo-03",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-08",
+    "rev-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8065735963827293
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-13341",
+   "top5": [
+    "cv",
+    "cs-01",
+    "cs-02",
+    "rev-04",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "up-15010",
+   "top5": [
+    "cv",
+    "cs-01",
+    "rev-04",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.5,
+   "ndcg@10": 0.6052602440527057
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "syn-01",
+   "top5": [
+    "cv",
+    "cs-01",
+    "rev-04",
+    "repo-01",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6509209298071326
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "syn-02",
+   "top5": [
+    "cs-02",
+    "cs-06",
+    "cv",
+    "cs-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02"
+   ],
+   "n_req": 3,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8065735963827293
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "syn-03",
+   "top5": [
+    "repo-01",
+    "cs-01",
+    "cv",
+    "cs-02",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01",
+    "rev-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7653606369886217
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "syn-04",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cs-08",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9134015924715543
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "syn-05",
+   "top5": [
+    "cs-06",
+    "cs-01",
+    "cs-04",
+    "cv",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.2,
+   "ndcg@10": 0.38685280723454163
+  },
+  {
+   "variant": "v1_decompose",
+   "job_id": "syn-06",
+   "top5": [
+    "cs-05",
+    "rev-05",
+    "cs-03",
+    "cs-04",
+    "cv"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-26930",
+   "top5": [
+    "cs-07",
+    "cs-03",
+    "cs-04",
+    "cs-06",
+    "cs-05"
+   ],
+   "gold": [
+    "cs-07"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-33683",
+   "top5": [
+    "cs-03",
+    "cs-02",
+    "repo-03",
+    "cs-04",
+    "cv"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.8451850618939637
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-17707",
+   "top5": [
+    "cs-02",
+    "cv",
+    "repo-02",
+    "cs-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02",
+    "rev-02"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.86034433104172
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-29622",
+   "top5": [
+    "cs-06",
+    "cs-01",
+    "cs-02",
+    "cs-04",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-06"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-38289",
+   "top5": [
+    "cs-08",
+    "cs-07",
+    "cs-04",
+    "cs-05",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-31732",
+   "top5": [
+    "cs-03",
+    "cs-02",
+    "repo-02",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-01"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.2,
+   "ndcg@10": 0.38685280723454163
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-27902",
+   "top5": [
+    "cs-05",
+    "cv",
+    "cs-07",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.7903864795495061
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-16304",
+   "top5": [
+    "cs-04",
+    "rev-04",
+    "cv",
+    "cs-03",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-04",
+    "rev-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-36685",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-07",
+    "cs-06",
+    "cs-05"
+   ],
+   "gold": [
+    "cs-06",
+    "cs-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.25,
+   "ndcg@10": 0.46845052016107697
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-19813",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-06",
+    "cs-07",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-01",
+    "cs-06"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5437713091520254
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-17835",
+   "top5": [
+    "cs-04",
+    "cs-03",
+    "cv",
+    "cs-07",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-03232",
+   "top5": [
+    "cs-08",
+    "cs-03",
+    "cs-06",
+    "cs-07",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-08",
+    "rev-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-13341",
+   "top5": [
+    "cv",
+    "cs-01",
+    "cs-02",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "up-15010",
+   "top5": [
+    "cv",
+    "cs-01",
+    "cs-04",
+    "cs-07",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.5,
+   "ndcg@10": 0.5802792108518124
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "syn-01",
+   "top5": [
+    "cs-01",
+    "repo-01",
+    "cs-06",
+    "cv",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "syn-02",
+   "top5": [
+    "cs-02",
+    "cs-06",
+    "cv",
+    "repo-02",
+    "cs-03"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.8772153153380493
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "syn-03",
+   "top5": [
+    "repo-01",
+    "cs-01",
+    "cv",
+    "cs-06",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01",
+    "rev-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7653606369886217
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "syn-04",
+   "top5": [
+    "cs-03",
+    "cs-04",
+    "cv",
+    "cs-02",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@10": 0.7720911544214064
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "syn-05",
+   "top5": [
+    "cs-06",
+    "cs-01",
+    "cv",
+    "cs-08",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.43067655807339306
+  },
+  {
+   "variant": "v2_hybrid_whole",
+   "job_id": "syn-06",
+   "top5": [
+    "cs-05",
+    "rev-05",
+    "cs-04",
+    "cs-06",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-26930",
+   "top5": [
+    "cs-07",
+    "cv",
+    "cs-06",
+    "cs-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-07"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-33683",
+   "top5": [
+    "cs-03",
+    "cs-04",
+    "cv",
+    "cs-02",
+    "repo-03"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7864724919925569
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-17707",
+   "top5": [
+    "cs-02",
+    "repo-02",
+    "rev-02",
+    "cs-03",
+    "cv"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02",
+    "rev-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-29622",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-06",
+    "cs-01",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-06"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-38289",
+   "top5": [
+    "cs-08",
+    "cs-07",
+    "cs-03",
+    "cs-04",
+    "cs-05"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-31732",
+   "top5": [
+    "cs-03",
+    "cs-01",
+    "cs-08",
+    "repo-03",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-01"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-27902",
+   "top5": [
+    "cs-05",
+    "cv",
+    "cs-07",
+    "cs-04",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-16304",
+   "top5": [
+    "cs-04",
+    "rev-04",
+    "cv",
+    "cs-03",
+    "cs-05"
+   ],
+   "gold": [
+    "cs-04",
+    "rev-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-36685",
+   "top5": [
+    "cv",
+    "cs-07",
+    "cs-05",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-06",
+    "cs-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.2,
+   "ndcg@10": 0.45560514958746035
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-19813",
+   "top5": [
+    "cv",
+    "cs-06",
+    "cs-08",
+    "rev-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-01",
+    "cs-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.5,
+   "ndcg@10": 0.6052602440527057
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-17835",
+   "top5": [
+    "cs-04",
+    "cv",
+    "cs-03",
+    "cs-06",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-03232",
+   "top5": [
+    "cs-08",
+    "cs-03",
+    "cs-01",
+    "cs-04",
+    "cv"
+   ],
+   "gold": [
+    "cs-08",
+    "rev-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-13341",
+   "top5": [
+    "cv",
+    "cs-02",
+    "cs-01",
+    "cs-04",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "up-15010",
+   "top5": [
+    "cv",
+    "cs-01",
+    "cs-04",
+    "cs-06",
+    "repo-01"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6240505200038379
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "syn-01",
+   "top5": [
+    "cs-01",
+    "cv",
+    "repo-01",
+    "rev-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.9197207891481876
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "syn-02",
+   "top5": [
+    "cv",
+    "cs-02",
+    "cs-06",
+    "cs-03",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6240505200038379
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "syn-03",
+   "top5": [
+    "repo-01",
+    "cs-01",
+    "cv",
+    "cs-02",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01",
+    "rev-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7653606369886217
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "syn-04",
+   "top5": [
+    "cs-03",
+    "cs-04",
+    "cv",
+    "repo-03",
+    "rev-03"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.8529278650606567
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "syn-05",
+   "top5": [
+    "cs-06",
+    "cs-01",
+    "cv",
+    "cs-08",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.43067655807339306
+  },
+  {
+   "variant": "v2_hybrid",
+   "job_id": "syn-06",
+   "top5": [
+    "cs-05",
+    "rev-05",
+    "cv",
+    "cs-04",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-26930",
+   "top5": [
+    "cs-07",
+    "cs-05",
+    "cv",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-07"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-33683",
+   "top5": [
+    "cs-03",
+    "cv",
+    "cs-01",
+    "repo-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.6713860725233041
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-17707",
+   "top5": [
+    "cs-02",
+    "repo-02",
+    "cv",
+    "cs-03",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02",
+    "rev-02"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9134015924715543
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-29622",
+   "top5": [
+    "cs-01",
+    "cv",
+    "cs-04",
+    "cs-06",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-06"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.43067655807339306
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-38289",
+   "top5": [
+    "cs-08",
+    "cs-07",
+    "cs-04",
+    "cs-05",
+    "cs-03"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-31732",
+   "top5": [
+    "cs-01",
+    "cs-03",
+    "cs-06",
+    "cv",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-01"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-27902",
+   "top5": [
+    "cs-05",
+    "cv",
+    "cs-07",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-16304",
+   "top5": [
+    "cs-04",
+    "cs-07",
+    "cs-03",
+    "cv",
+    "rev-04"
+   ],
+   "gold": [
+    "cs-04",
+    "rev-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.8503449055347546
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-36685",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-07",
+    "cs-01",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-06",
+    "cs-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.5012658353418871
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-19813",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-01",
+    "cs-06",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-01",
+    "cs-06"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5706417189553201
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-17835",
+   "top5": [
+    "cs-04",
+    "cs-05",
+    "cv",
+    "cs-01",
+    "cs-03"
+   ],
+   "gold": [
+    "cs-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-03232",
+   "top5": [
+    "cs-08",
+    "cs-03",
+    "cs-06",
+    "cs-07",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-08",
+    "rev-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-13341",
+   "top5": [
+    "cv",
+    "cs-02",
+    "cs-01",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "up-15010",
+   "top5": [
+    "cs-01",
+    "cv",
+    "cs-04",
+    "cs-06",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8065735963827293
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "syn-01",
+   "top5": [
+    "cs-01",
+    "cv",
+    "cs-04",
+    "cs-08",
+    "repo-01"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.8503449055347546
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "syn-02",
+   "top5": [
+    "cs-02",
+    "cv",
+    "cs-04",
+    "cs-03",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02"
+   ],
+   "n_req": 3,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8175295903539445
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "syn-03",
+   "top5": [
+    "cs-01",
+    "repo-01",
+    "cv",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01",
+    "rev-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7653606369886217
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "syn-04",
+   "top5": [
+    "cs-03",
+    "cs-04",
+    "cv",
+    "cs-07",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@10": 0.7720911544214064
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "syn-05",
+   "top5": [
+    "cv",
+    "cs-01",
+    "cs-08",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v7_hyde",
+   "job_id": "syn-06",
+   "top5": [
+    "cs-05",
+    "cs-04",
+    "cv",
+    "cs-07",
+    "cs-03"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-26930",
+   "top5": [
+    "cs-07",
+    "cs-05",
+    "cv",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-07"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-33683",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cv",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7653606369886217
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-17707",
+   "top5": [
+    "cs-02",
+    "rev-02",
+    "repo-02",
+    "cs-03",
+    "cv"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02",
+    "rev-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-29622",
+   "top5": [
+    "cv",
+    "cs-04",
+    "rev-04",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-06"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.43067655807339306
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-38289",
+   "top5": [
+    "cs-08",
+    "cs-07",
+    "cs-04",
+    "cs-03",
+    "cv"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-31732",
+   "top5": [
+    "cv",
+    "cs-02",
+    "cs-01",
+    "repo-03",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-01"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-27902",
+   "top5": [
+    "cs-05",
+    "cv",
+    "cs-07",
+    "cs-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.7903864795495061
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-16304",
+   "top5": [
+    "cs-04",
+    "rev-04",
+    "cv",
+    "cs-03",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-04",
+    "rev-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-36685",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-07",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-06",
+    "cs-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.5012658353418871
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-19813",
+   "top5": [
+    "cs-06",
+    "cv",
+    "cs-04",
+    "rev-03",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-01",
+    "cs-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8315546295836225
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-17835",
+   "top5": [
+    "cs-04",
+    "cv",
+    "rev-04",
+    "cs-06",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-03232",
+   "top5": [
+    "cs-08",
+    "cs-03",
+    "repo-03",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-08",
+    "rev-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-13341",
+   "top5": [
+    "cv",
+    "rev-04",
+    "cs-02",
+    "cs-04",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "up-15010",
+   "top5": [
+    "cs-01",
+    "cv",
+    "cs-04",
+    "cs-06",
+    "rev-04"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8315546295836225
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "syn-01",
+   "top5": [
+    "cs-01",
+    "cv",
+    "repo-01",
+    "rev-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.9197207891481876
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "syn-02",
+   "top5": [
+    "cs-02",
+    "cs-06",
+    "cv",
+    "cs-03",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02"
+   ],
+   "n_req": 3,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8315546295836225
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "syn-03",
+   "top5": [
+    "repo-01",
+    "cs-01",
+    "cv",
+    "cs-06",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01",
+    "rev-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9134015924715543
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "syn-04",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cv",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9066276098484507
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "syn-05",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-06",
+    "cs-01",
+    "rev-03"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 4,
+   "recall@5": 0.0,
+   "mrr": 0.16666666666666666,
+   "ndcg@10": 0.3562071871080222
+  },
+  {
+   "variant": "v8_corrective",
+   "job_id": "syn-06",
+   "top5": [
+    "cs-05",
+    "cs-04",
+    "cs-03",
+    "rev-05",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.8772153153380493
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-26930",
+   "top5": [
+    "cs-07",
+    "rev-04",
+    "cv",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-07"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-33683",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cv",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.7653606369886217
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-17707",
+   "top5": [
+    "cs-02",
+    "rev-02",
+    "repo-02",
+    "cs-03",
+    "cv"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02",
+    "rev-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-29622",
+   "top5": [
+    "cv",
+    "cs-04",
+    "rev-04",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-06"
+   ],
+   "n_req": 3,
+   "recall@5": 1.0,
+   "mrr": 0.25,
+   "ndcg@10": 0.43067655807339306
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-38289",
+   "top5": [
+    "cs-08",
+    "cs-07",
+    "cs-03",
+    "cs-04",
+    "cv"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-31732",
+   "top5": [
+    "cv",
+    "cs-02",
+    "cs-01",
+    "repo-03",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-01"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-27902",
+   "top5": [
+    "cs-05",
+    "cv",
+    "cs-07",
+    "cs-03",
+    "cs-04"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.7903864795495061
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-16304",
+   "top5": [
+    "cs-04",
+    "rev-04",
+    "cv",
+    "cs-03",
+    "repo-02"
+   ],
+   "gold": [
+    "cs-04",
+    "rev-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-36685",
+   "top5": [
+    "cv",
+    "cs-04",
+    "cs-06",
+    "cs-07",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-06",
+    "cs-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5437713091520254
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-19813",
+   "top5": [
+    "cv",
+    "cs-06",
+    "cs-01",
+    "cs-04",
+    "rev-04"
+   ],
+   "gold": [
+    "cs-01",
+    "cs-06"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6934264036172708
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-17835",
+   "top5": [
+    "cs-04",
+    "cv",
+    "rev-04",
+    "cs-06",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-04"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-03232",
+   "top5": [
+    "cs-08",
+    "cs-03",
+    "repo-03",
+    "cs-06",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-08",
+    "rev-06"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-13341",
+   "top5": [
+    "cv",
+    "rev-04",
+    "cs-02",
+    "cs-04",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-02"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "up-15010",
+   "top5": [
+    "cv",
+    "cs-01",
+    "rev-04",
+    "cs-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.5,
+   "mrr": 0.5,
+   "ndcg@10": 0.6052602440527057
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "syn-01",
+   "top5": [
+    "cs-01",
+    "cv",
+    "repo-01",
+    "rev-04",
+    "cs-06"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.9197207891481876
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "syn-02",
+   "top5": [
+    "cs-02",
+    "cs-06",
+    "cv",
+    "cs-03",
+    "cs-01"
+   ],
+   "gold": [
+    "cs-02",
+    "repo-02"
+   ],
+   "n_req": 3,
+   "recall@5": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.8315546295836225
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "syn-03",
+   "top5": [
+    "repo-01",
+    "cs-01",
+    "cv",
+    "cs-06",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-01",
+    "repo-01",
+    "rev-01"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9066276098484507
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "syn-04",
+   "top5": [
+    "cs-03",
+    "repo-03",
+    "cs-04",
+    "cv",
+    "cs-02"
+   ],
+   "gold": [
+    "cs-03",
+    "repo-03",
+    "rev-03"
+   ],
+   "n_req": 5,
+   "recall@5": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@10": 0.9066276098484507
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "syn-05",
+   "top5": [
+    "cs-06",
+    "cv",
+    "cs-04",
+    "cs-01",
+    "cs-08"
+   ],
+   "gold": [
+    "cs-08"
+   ],
+   "n_req": 4,
+   "recall@5": 1.0,
+   "mrr": 0.2,
+   "ndcg@10": 0.38685280723454163
+  },
+  {
+   "variant": "v8_corrective_hyde",
+   "job_id": "syn-06",
+   "top5": [
+    "cs-05",
+    "cs-04",
+    "cs-03",
+    "rev-05",
+    "cs-07"
+   ],
+   "gold": [
+    "cs-05",
+    "rev-05"
+   ],
+   "n_req": 5,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 0.8772153153380493
+  }
+ ]
+}

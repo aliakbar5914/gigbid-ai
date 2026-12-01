@@ -1,0 +1,11 @@
+# GigBid API (FastAPI) + the built web app at `/`. API under /api, health: GET /api/health.
+# Thin wrapper over the shared image. Build the shared image first, from the repo root:
+#   docker build -f infra/docker/Dockerfile.python -t gigbid-python:local .
+#   docker build -f infra/docker/Dockerfile.api -t gigbid-api .
+# docker-compose.yml runs the shared image directly with the same command.
+ARG BASE_IMAGE=gigbid-python:local
+FROM ${BASE_IMAGE}
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD python -c "import os,urllib.request; urllib.request.urlopen('http://localhost:%s/api/health' % os.getenv('PORT', '8000'), timeout=4)"
+CMD ["sh", "-c", "uvicorn apps.api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

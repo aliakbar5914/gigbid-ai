@@ -1,0 +1,56 @@
+[
+ {
+  "id": "rev-01",
+  "client_industry": "fitness",
+  "rating": 5,
+  "text": "Ines rebuilt our membership billing and failed payments basically stopped being our problem. Members get proper receipts and reminders, and the front desk no longer chases cards. Clear about trade-offs and always on time.",
+  "project_ref": "cs-01",
+  "date": "2024-06",
+  "synthetic": true
+ },
+ {
+  "id": "rev-02",
+  "client_industry": "e-commerce",
+  "rating": 5,
+  "text": "The download app does exactly what we needed: customers pay, links arrive, nobody emails us anymore. She handled the App Store review back-and-forth herself.",
+  "project_ref": "cs-02",
+  "date": "2023-12",
+  "synthetic": true
+ },
+ {
+  "id": "rev-03",
+  "client_industry": "wholesale distribution",
+  "rating": 5,
+  "text": "Our mobile developers said the API was the best documented one they had worked with. Delivered in six weeks and the old admin site never broke.",
+  "project_ref": "cs-03",
+  "date": "2023-07",
+  "synthetic": true
+ },
+ {
+  "id": "rev-04",
+  "client_industry": "SaaS",
+  "rating": 5,
+  "text": "Took us from a prototype to a production backend on AWS with Terraform. Launch week was boring, which is the best compliment I can give.",
+  "project_ref": "cs-04",
+  "date": "2024-08",
+  "synthetic": true
+ },
+ {
+  "id": "rev-05",
+  "client_industry": "legal data",
+  "rating": 4,
+  "text": "Searches that took seconds now take well under one. Explained every index change in writing. Would have liked a bit more frequent updates.",
+  "project_ref": "cs-05",
+  "date": "2024-01",
+  "synthetic": true
+ },
+ {
+  "id": "rev-06",
+  "client_industry": "manufacturing",
+  "rating": 5,
+  "text": "The import tool tells our staff exactly which cell is wrong, and the dashboard became our monthly report. Saved us a day a week.",
+  "project_ref": "cs-08",
+  "date": "2024-06",
+  "synthetic": true
+ }
+]

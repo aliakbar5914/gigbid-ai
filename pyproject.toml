@@ -1,0 +1,49 @@
+[project]
+name = "gigbid-v2"
+version = "0.1.0"
+description = "GigBid v2: AI-4016 multi-agent freelancer copilot (LangGraph, MCP, advanced RAG)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.163.1",
+  "uvicorn[standard]>=0.30",
+  "pydantic==2.14.3",
+  "pyyaml>=6",
+  "httpx==0.28.1",
+  "python-dotenv>=1",
+  "langgraph==1.2.22",
+  "langgraph-checkpoint-sqlite==3.1.3",
+  "langchain-core==1.8.0",
+  "langchain-mcp-adapters==0.3.2",
+  "mcp==1.30.0",
+  "rank-bm25==0.2.2",
+  "fastembed==0.9.1",
+  "numpy",
+  "arq==0.28.0",
+  "cryptography>=44",            # Fernet: OAuth tokens encrypted at rest
+  "PyJWT>=2.9",                  # session cookies for the web app
+  "langgraph-supervisor>=0.0.31",  # R&D question C baseline (b)
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0", "ruff"]
+live = ["langchain-openai>=1.0"]   # only for the `open` LLM backend (OpenAI-compatible endpoint)
+postgres = ["langgraph-checkpoint-postgres>=3.2", "psycopg[binary,pool]>=3.2"]  # DATABASE_URL set
+
+[project.scripts]
+gigbid-v2-portfolio = "mcp_servers.portfolio.server:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["agent*", "rag*", "mcp_servers*", "apps*", "evals*", "worker*"]

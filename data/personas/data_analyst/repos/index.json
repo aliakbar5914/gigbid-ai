@@ -1,0 +1,45 @@
+[
+ {
+  "id": "repo-01",
+  "name": "dtc-dbt-models",
+  "description": "dbt models for a Shopify + Stripe brand on Snowflake: orders fact with refunds and tests.",
+  "skills": [
+   "dbt",
+   "Snowflake",
+   "SQL",
+   "data modeling"
+  ],
+  "date": "2024-03",
+  "related_case_study": "cs-01",
+  "synthetic": true
+ },
+ {
+  "id": "repo-02",
+  "name": "ab-test-toolkit",
+  "description": "Small Python helpers for experiment analysis: SRM check, CUPED and a two-proportion test.",
+  "skills": [
+   "A/B testing",
+   "Python",
+   "statsmodels",
+   "pandas",
+   "statistics"
+  ],
+  "date": "2024-07",
+  "related_case_study": "cs-03",
+  "synthetic": true
+ },
+ {
+  "id": "repo-03",
+  "name": "cohort-retention",
+  "description": "Postgres SQL for monthly acquisition cohorts, repeat-loan retention and repayment.",
+  "skills": [
+   "SQL",
+   "PostgreSQL",
+   "cohort analysis",
+   "window functions"
+  ],
+  "date": "2022-11",
+  "related_case_study": "cs-05",
+  "synthetic": true
+ }
+]

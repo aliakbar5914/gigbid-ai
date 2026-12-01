@@ -1,0 +1,18 @@
+# One image for the three MCP servers (Streamable HTTP, path /mcp). Pick the server with
+# build args (or override the command at run time):
+#   portfolio   -> MCP_SERVER=portfolio   MCP_PORT=8101
+#   marketplace -> MCP_SERVER=marketplace MCP_PORT=8102  (needs MARKETPLACE_MCP_TOKEN at run time)
+#   workspace   -> MCP_SERVER=workspace   MCP_PORT=8103
+# Thin wrapper over the shared image (build that first, see Dockerfile.api):
+#   docker build -f infra/docker/Dockerfile.mcp --build-arg MCP_SERVER=portfolio \
+#     --build-arg MCP_PORT=8101 -t gigbid-mcp-portfolio .
+ARG BASE_IMAGE=gigbid-python:local
+FROM ${BASE_IMAGE}
+ARG MCP_SERVER=portfolio
+ARG MCP_PORT=8101
+ENV MCP_SERVER=${MCP_SERVER} MCP_PORT=${MCP_PORT}
+EXPOSE ${MCP_PORT}
+# /mcp needs an MCP session, so the health check only tests that the port accepts connections.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=5 \
+  CMD python -c "import os,socket; socket.create_connection(('localhost', int(os.environ['MCP_PORT'])), 3)"
+CMD ["sh", "-c", "python -m mcp_servers.${MCP_SERVER}.server --http"]

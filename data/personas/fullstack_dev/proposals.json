@@ -1,0 +1,238 @@
+[
+ {
+  "id": "prop-01",
+  "job_title": "Stripe subscriptions for a yoga studio app",
+  "job_category": "fullstack",
+  "date": "2024-05",
+  "text": "Failed card payments are usually where studio billing leaks money. For a fitness chain I moved memberships to Stripe Billing with an idempotent webhook route; involuntary churn fell from 9% to 3.5%. I would start by mapping your plans and trial rules. Which plans do you offer today?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-01"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-02",
+  "job_title": "Shopify app to deliver PDFs after checkout",
+  "job_category": "shopify_app",
+  "date": "2023-10",
+  "text": "You want buyers to get files the moment an order is paid. I built exactly this as an embedded Remix app: orders/paid webhook, signed expiring links, five downloads per order. Do you need the links on the order status page as well?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-02",
+   "repo-02"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-03",
+  "job_title": "REST API for our Django shop so a mobile app can use it",
+  "job_category": "fullstack",
+  "date": "2023-06",
+  "text": "Exposing an existing Django shop to a mobile app without breaking the admin is the job. I did this for a wholesaler with DRF, JWT login and an OpenAPI schema the mobile team generated a client from. Which features does the app need first?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-03",
+   "repo-03"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-04",
+  "job_title": "Dear hiring manager - web developer needed",
+  "job_category": "fullstack",
+  "date": "2022-03",
+  "text": "Dear Sir/Madam, I am passionate about web development and have 7+ years of experience in React, Angular, Vue, Node, PHP, Laravel, WordPress, Django and more. I guarantee 100% satisfaction. Please check my profile. Thank you.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-05",
+  "job_title": "Speed up slow MongoDB queries",
+  "job_category": "fullstack",
+  "date": "2024-01",
+  "text": "Slow searches on a large collection are usually an index that does not match the sort. I took a 40M-document Atlas search from 7.8 s to 0.4 s median. Could you share one slow query and its explain output?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-05"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-06",
+  "job_title": "Backend engineer for an LLM product",
+  "job_category": "fullstack",
+  "date": "2024-07",
+  "text": "Prompts in notebooks need a real home before launch. I built a FastAPI backend with versioned prompt templates on ECS Fargate via Terraform; launch week ran without incident. What does your current deploy look like?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-04"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-07",
+  "job_title": "Tutoring marketplace MVP",
+  "job_category": "fullstack",
+  "date": "2022-11",
+  "text": "Bookings across time zones and tutor payouts are the two hard parts. My last marketplace used Stripe Connect Express and processed 1,100 paid lessons in three months. Do tutors set their own prices?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-06"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-08",
+  "job_title": "Unit tests for Node microservices",
+  "job_category": "fullstack",
+  "date": "2023-03",
+  "text": "Tests from the OpenAPI spec first, then code. I took six TypeScript services from 8% to 81% coverage with Jest and Supertest. Which service worries you most?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-07"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-09",
+  "job_title": "Excel to Postgres import script",
+  "job_category": "fullstack",
+  "date": "2024-04",
+  "text": "The import should fail loudly with the exact cell that is wrong. I built a pandas loader that writes nothing unless every row validates. Can you share a sample workbook?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-08"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-10",
+  "job_title": "Flutter app for food delivery",
+  "job_category": "mobile",
+  "date": "2023-08",
+  "text": "Hi there, I can build your Flutter app. I am a full-stack developer and I learn fast. Let me know.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-11",
+  "job_title": "Next.js landing page from Figma",
+  "job_category": "fullstack",
+  "date": "2024-03",
+  "text": "Pixel-perfect from Figma with reusable components is how I build every front end; the fitness portal UI was done this way in Next.js and Tailwind. Is the design system already defined?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-01"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-12",
+  "job_title": "WordPress theme fixes",
+  "job_category": "wordpress_php",
+  "date": "2022-06",
+  "text": "Hello, I am interested in your WordPress job. I have experience with many technologies. Contact me on Skype so we can discuss faster.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-13",
+  "job_title": "React dashboard with charts",
+  "job_category": "fullstack",
+  "date": "2024-05",
+  "text": "Charts are only useful if the data behind them is clean. I built a FastAPI + React dashboard with Recharts on top of a validated import pipeline. Which three numbers do you look at every week?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-08"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-14",
+  "job_title": "Stripe Connect payouts for a marketplace",
+  "job_category": "fullstack",
+  "date": "2023-01",
+  "text": "Commission plus weekly payouts is a standard Connect Express setup; I ran one for a tutoring marketplace. Do sellers need instant payouts?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-06"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-15",
+  "job_title": "Shopify theme customisation (Liquid)",
+  "job_category": "shopify_app",
+  "date": "2023-07",
+  "text": "I have built Shopify apps and can also do themes. I am a hard worker and available now.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-02"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-16",
+  "job_title": "FastAPI service on AWS",
+  "job_category": "fullstack",
+  "date": "2024-08",
+  "text": "Fargate plus Terraform keeps a small team's infra reviewable. I set this up for an AI startup, including GitHub Actions deploys. Are you on AWS already?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-04"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-17",
+  "job_title": "Social media manager",
+  "job_category": "marketing",
+  "date": "2023-02",
+  "text": "Hi, I am a developer but I can also manage social media for you. Very cheap price.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-18",
+  "job_title": "Node.js API with Postgres",
+  "job_category": "fullstack",
+  "date": "2023-09",
+  "text": "An Express API on Postgres with tests from day one: that is how I built a booking marketplace and how I raised another team's coverage to 81%. What is the first endpoint you need?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-06",
+   "cs-07"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-19",
+  "job_title": "Payment integration bug fix",
+  "job_category": "fullstack",
+  "date": "2024-02",
+  "text": "Duplicate charges and missing receipts usually come from webhooks processed twice. My webhook handler stores every event id for exactly this reason. Can you share the error logs?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-01",
+   "repo-01"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-20",
+  "job_title": "Full-time React developer, 5+ years",
+  "job_category": "fullstack",
+  "date": "2023-04",
+  "text": "I am a React developer with many years experience and I am passionate about clean code. I guarantee quality.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-06"
+  ],
+  "synthetic": true
+ }
+]

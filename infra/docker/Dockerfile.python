@@ -1,0 +1,47 @@
+# Shared Python image for every Python service: api, worker, gigsim, the 3 MCP servers, seed.
+# Build from the REPO ROOT (the build context must contain pyproject.toml):
+#   docker build -f infra/docker/Dockerfile.python -t gigbid-python:local .
+# The default command starts the API, which also serves the built web app at `/`, so this one
+# image is enough for a single-container deploy (Render / Railway). Compose overrides `command`.
+
+# ---------- stage 1: build the React web app -> /web/dist ----------
+FROM node:20-alpine AS web
+WORKDIR /web
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci
+COPY apps/web/ ./
+RUN npm run build
+
+# ---------- stage 2: Python runtime ----------
+FROM python:3.12-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    GIGBID_WEB_DIST=/app/apps/web/dist \
+    FASTEMBED_CACHE_PATH=/app/.cache/fastembed
+
+WORKDIR /app
+COPY . .
+RUN pip install -e ".[live,postgres]"
+
+# Download the open embedding model at build time, so the container does not fetch it on the
+# first request. Set --build-arg PRELOAD_EMBEDDINGS=0 to skip (for example on a slow network).
+ARG PRELOAD_EMBEDDINGS=1
+RUN if [ "$PRELOAD_EMBEDDINGS" = "1" ]; then \
+      python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')" \
+      || echo "embedding preload failed; the model will be downloaded at runtime"; \
+    fi
+
+# The built web app from stage 1
+COPY --from=web /web/dist /app/apps/web/dist
+
+# Run as a normal user, not root
+RUN useradd --create-home --uid 10001 gigbid && chown -R gigbid:gigbid /app
+USER gigbid
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD python -c "import os,urllib.request; urllib.request.urlopen('http://localhost:%s/api/health' % os.getenv('PORT', '8000'), timeout=4)"
+# ${PORT} lets hosts like Render/Railway choose the port; defaults to 8000.
+CMD ["sh", "-c", "uvicorn apps.api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

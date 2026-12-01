@@ -1,0 +1,212 @@
+{
+ "up-26930": {
+  "payment_verified": true,
+  "total_spent_usd": 1000000.0,
+  "avg_rating": 5.0,
+  "feedback_count": 310,
+  "country": "Germany"
+ },
+ "up-33683": {
+  "payment_verified": true,
+  "total_spent_usd": 500.0,
+  "avg_rating": 4.98,
+  "feedback_count": 48,
+  "country": "India"
+ },
+ "up-02741": {
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "Pakistan"
+ },
+ "up-17707": {
+  "payment_verified": true,
+  "total_spent_usd": 30000.0,
+  "avg_rating": 4.72,
+  "feedback_count": 30,
+  "country": "United States"
+ },
+ "up-19368": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "Netherlands"
+ },
+ "up-48555": {
+  "payment_verified": true,
+  "total_spent_usd": 50.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United Kingdom"
+ },
+ "up-09882": {
+  "payment_verified": true,
+  "total_spent_usd": 100000.0,
+  "avg_rating": 5.0,
+  "feedback_count": 12,
+  "country": "United States"
+ },
+ "up-15696": {
+  "payment_verified": true,
+  "total_spent_usd": 4000.0,
+  "avg_rating": 4.98,
+  "feedback_count": 7,
+  "country": "Estonia"
+ },
+ "up-29622": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "India"
+ },
+ "up-22270": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-38874": {
+  "payment_verified": true,
+  "total_spent_usd": 2000000.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-42196": {
+  "payment_verified": true,
+  "total_spent_usd": 30000.0,
+  "avg_rating": 4.99,
+  "feedback_count": 30,
+  "country": "United States"
+ },
+ "up-28925": {
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-38289": {
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "Canada"
+ },
+ "up-31732": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "Mexico"
+ },
+ "up-27902": {
+  "payment_verified": true,
+  "total_spent_usd": 3000.0,
+  "avg_rating": 4.96,
+  "feedback_count": 7,
+  "country": "United States"
+ },
+ "up-48691": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-06068": {
+  "payment_verified": true,
+  "total_spent_usd": 100000.0,
+  "avg_rating": 4.89,
+  "feedback_count": 178,
+  "country": "United Arab Emirates"
+ },
+ "up-39148": {
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "Nigeria"
+ },
+ "up-16304": {
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-36685": {
+  "payment_verified": true,
+  "total_spent_usd": 1000.0,
+  "avg_rating": 5.0,
+  "feedback_count": 25,
+  "country": "United States"
+ },
+ "up-08842": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-12179": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "China"
+ },
+ "up-19813": {
+  "payment_verified": true,
+  "total_spent_usd": 10000.0,
+  "avg_rating": 4.97,
+  "feedback_count": 33,
+  "country": "United States"
+ },
+ "up-17835": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-29567": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "Austria"
+ },
+ "up-03232": {
+  "payment_verified": true,
+  "total_spent_usd": 1000.0,
+  "avg_rating": 5.0,
+  "feedback_count": 1,
+  "country": "India"
+ },
+ "up-13341": {
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "avg_rating": 5.0,
+  "feedback_count": 5,
+  "country": "Romania"
+ },
+ "up-15010": {
+  "payment_verified": true,
+  "total_spent_usd": 200.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "United States"
+ },
+ "up-15806": {
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "country": "Pakistan"
+ }
+}

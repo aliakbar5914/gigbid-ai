@@ -1,0 +1,47 @@
+[
+ {
+  "id": "repo-01",
+  "name": "rag-support-bot",
+  "description": "Hybrid retrieval with pgvector and reranking for a help-desk RAG assistant.",
+  "skills": [
+   "RAG",
+   "pgvector",
+   "PostgreSQL",
+   "FastAPI",
+   "rerankers"
+  ],
+  "date": "2024-09",
+  "related_case_study": "cs-01",
+  "synthetic": true
+ },
+ {
+  "id": "repo-02",
+  "name": "contract-review-graph",
+  "description": "LangGraph workflow that drafts contract redlines and waits for lawyer approval.",
+  "skills": [
+   "LangGraph",
+   "LangChain",
+   "human-in-the-loop",
+   "Qdrant",
+   "structured output"
+  ],
+  "date": "2025-02",
+  "related_case_study": "cs-04",
+  "synthetic": true
+ },
+ {
+  "id": "repo-03",
+  "name": "llm-serving-gateway",
+  "description": "FastAPI gateway in front of vLLM with API keys, per-tenant rate limits and retries.",
+  "skills": [
+   "FastAPI",
+   "vLLM",
+   "Docker",
+   "rate limiting",
+   "httpx"
+  ],
+  "date": "2025-05",
+  "related_case_study": "cs-07",
+  "synthetic": true
+ }
+]

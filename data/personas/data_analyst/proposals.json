@@ -1,0 +1,247 @@
+[
+ {
+  "id": "prop-01",
+  "job_title": "dbt developer to clean up our Snowflake models",
+  "job_category": "data_analytics",
+  "date": "2024-04",
+  "text": "When Shopify and finance disagree on revenue, it is usually refunds and discounts handled in different places. For a DTC brand I built a tested dbt layer on Snowflake that reconciles to Stripe payouts within 0.5%; month-end reconciliation went from two days to two hours. Which sources land in Snowflake today?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-01",
+   "repo-01",
+   "rev-01"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-02",
+  "job_title": "Power BI dashboard for our sales team",
+  "job_category": "data_analytics",
+  "date": "2023-10",
+  "text": "A sales dashboard only works if reps open it. For a distributor with 28 reps I built a Power BI model on the ERP with DAX target measures and row-level security; 26 of 28 reps used it weekly. Is your data in an ERP database or in Excel files?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-02",
+   "rev-02"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-03",
+  "job_title": "Data analyst needed urgently",
+  "job_category": "data_analytics",
+  "date": "2022-08",
+  "text": "Dear Sir/Madam, I am a hardworking data analyst with skills in Excel, SQL, Python, R, Tableau, Power BI, SPSS, SAS and machine learning. I will provide 100% accurate work within your deadline. Please hire me.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-04",
+  "job_title": "Analyze the results of our A/B test",
+  "job_category": "data_analytics",
+  "date": "2024-08",
+  "text": "Early winners in A/B tests often disappear. For a subscription app I re-analysed a pricing test with SRM checks and CUPED and found the day-four winner was not significant; the real winner added 7% revenue per visitor. Can you share the assignment and conversion tables?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-03",
+   "repo-02",
+   "rev-03"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-05",
+  "job_title": "Automate marketing reports from GA4, Meta and Google Ads",
+  "job_category": "data_analytics",
+  "date": "2023-06",
+  "text": "For a 22-client agency I replaced CSV downloads with Airflow loads into BigQuery and one Looker Studio template per client; reporting went from 60 to 8 hours a month. How many ad accounts and GA4 properties are involved?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-04",
+   "rev-04"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-06",
+  "job_title": "Customer retention / LTV analysis",
+  "job_category": "data_analytics",
+  "date": "2023-01",
+  "text": "Cohorts by acquisition channel usually show where budget is wasted. For a lender I found the cheapest channel had an LTV below its CAC while referrals were worth 2.3x; they cut that spend by 40%. What counts as a repeat purchase for you?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-05",
+   "repo-03"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-07",
+  "job_title": "Excel expert for reports",
+  "job_category": "data_analytics",
+  "date": "2022-10",
+  "text": "Hello, I am an Excel expert with 5 years experience in formulas, VLOOKUP, pivot tables and charts. I can do any Excel task quickly and with high quality. Waiting for your reply.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-07"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-08",
+  "job_title": "Tableau dashboards for clinic operations",
+  "job_category": "data_analytics",
+  "date": "2024-11",
+  "text": "Wait-time dashboards are only useful when every site measures the same thing. For a hospital group I defined door-to-doctor consistently and built Tableau heatmaps that led to a shift change; median wait fell from 74 to 52 minutes. Which systems hold your visit timestamps?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-06",
+   "rev-05"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-09",
+  "job_title": "Automate our monthly Excel reporting",
+  "job_category": "data_analytics",
+  "date": "2023-03",
+  "text": "I rebuilt a logistics company's month-end workbook with Power Query and a data model, no macros; it went from three days to four hours. Can you send a sample of the exports you start from?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-07",
+   "rev-06"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-10",
+  "job_title": "Looker developer to define our SaaS metrics",
+  "job_category": "data_analytics",
+  "date": "2025-04",
+  "text": "Five versions of MRR is a definitions problem before it is a dashboard problem. For a B2B SaaS I built a LookML layer on BigQuery with MRR, NRR and churn defined once and signed off by finance. Who owns the metric definitions today?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-08"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-11",
+  "job_title": "Looking for BI expert",
+  "job_category": "data_analytics",
+  "date": "2023-07",
+  "text": "Hi, I am a BI expert and I have done 100+ dashboards. I am very passionate about data and I always deliver on time. I am the right person for this job.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-12",
+  "job_title": "Analyze our customer survey results",
+  "job_category": "data_analytics",
+  "date": "2024-02",
+  "text": "For an education nonprofit I analysed 6,800 survey responses in three languages, weighted by region and coded 2,100 open-text answers; the 21-point NPS gap for online-only training shaped their funding request. How many responses and open-text questions do you have?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-09"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-13",
+  "job_title": "Define KPIs and build weekly metrics for our marketplace",
+  "job_category": "data_analytics",
+  "date": "2025-07",
+  "text": "Marketplace metrics need agreed definitions for liquidity and supply quality before any dashboard. I wrote a metrics dictionary and tested dbt models in BigQuery for a travel marketplace; search-to-booking in under-supplied cities rose from 2.9% to 4.0%. Which side of your marketplace is harder to grow?",
+  "outcome": "won",
+  "evidence_refs": [
+   "cs-10"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-14",
+  "job_title": "Power BI expert for long-term",
+  "job_category": "data_analytics",
+  "date": "2024-05",
+  "text": "I am a certified Power BI professional with strong DAX knowledge. I have worked with many clients and they are all happy with my work. Let's discuss.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-02"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-15",
+  "job_title": "SQL queries are slow in BigQuery and costs are rising",
+  "job_category": "data_analytics",
+  "date": "2024-09",
+  "text": "BigQuery cost usually comes from scanning full tables. I would check partitioning and clustering on the largest tables and turn repeated heavy queries into incremental dbt models, as I did for a DTC brand. Could you share the top ten queries by bytes billed?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-01",
+   "repo-01"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-16",
+  "job_title": "Data visualization specialist",
+  "job_category": "data_analytics",
+  "date": "2023-11",
+  "text": "Greetings! I can make beautiful and interactive dashboards in Tableau, Power BI, Excel, Google Data Studio and Qlik. Fast delivery and unlimited revisions guaranteed.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-17",
+  "job_title": "Build a Shopify revenue dashboard",
+  "job_category": "data_analytics",
+  "date": "2024-12",
+  "text": "For a Shopify brand I built an orders model that handles refunds and discounts once, so dashboard revenue matches finance. Do you also need ad spend next to revenue?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-01",
+   "repo-01",
+   "cs-04"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-18",
+  "job_title": "Statistician to check experiment design",
+  "job_category": "data_analytics",
+  "date": "2025-02",
+  "text": "A power calculation before launch saves weeks of arguing later. I left a subscription app a small toolkit for SRM checks, CUPED and conversion tests after re-analysing their pricing test. What effect size would change your decision?",
+  "outcome": "replied",
+  "evidence_refs": [
+   "cs-03",
+   "repo-02"
+  ],
+  "synthetic": true
+ },
+ {
+  "id": "prop-19",
+  "job_title": "Junior data analyst for small tasks",
+  "job_category": "data_analytics",
+  "date": "2022-06",
+  "text": "Hello dear client, I am new on this platform but I am very skilled in data analysis. I will do your work at a very low price. Please give me a chance.",
+  "outcome": "ignored",
+  "evidence_refs": [],
+  "synthetic": true
+ },
+ {
+  "id": "prop-20",
+  "job_title": "Need someone to build cohort charts",
+  "job_category": "data_analytics",
+  "date": "2023-12",
+  "text": "I have strong experience with cohort analysis and many other analytics techniques. I can help you with all your data needs.",
+  "outcome": "ignored",
+  "evidence_refs": [
+   "cs-05"
+  ],
+  "synthetic": true
+ }
+]

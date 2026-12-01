@@ -1,0 +1,1538 @@
+{
+ "create_proposal_draft": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": false,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "bid_amount": {
+     "exclusiveMinimum": 0,
+     "maximum": 100000,
+     "title": "Bid Amount",
+     "type": "number"
+    },
+    "bid_type": {
+     "enum": [
+      "fixed",
+      "hourly"
+     ],
+     "title": "Bid Type",
+     "type": "string"
+    },
+    "cover_letter": {
+     "maxLength": 5000,
+     "minLength": 200,
+     "title": "Cover Letter",
+     "type": "string"
+    },
+    "dry_run": {
+     "default": false,
+     "title": "Dry Run",
+     "type": "boolean"
+    },
+    "idempotency_key": {
+     "description": "Same key => same result; never double-submits",
+     "maxLength": 128,
+     "minLength": 8,
+     "pattern": "^[\\w:.-]+$",
+     "title": "Idempotency Key",
+     "type": "string"
+    },
+    "job_id": {
+     "description": "Marketplace job id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Job Id",
+     "type": "string"
+    },
+    "screening_answers": {
+     "default": [],
+     "items": {
+      "maxLength": 1500,
+      "type": "string"
+     },
+     "maxItems": 10,
+     "title": "Screening Answers",
+     "type": "array"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "job_id",
+    "cover_letter",
+    "bid_type",
+    "bid_amount",
+    "idempotency_key"
+   ],
+   "title": "create_proposal_draftArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Preview": {
+     "properties": {
+      "balance_after": {
+       "title": "Balance After",
+       "type": "integer"
+      },
+      "balance_before": {
+       "title": "Balance Before",
+       "type": "integer"
+      },
+      "connects_cost": {
+       "title": "Connects Cost",
+       "type": "integer"
+      },
+      "dry_run": {
+       "default": true,
+       "title": "Dry Run",
+       "type": "boolean"
+      },
+      "job_id": {
+       "title": "Job Id",
+       "type": "string"
+      },
+      "payload": {
+       "additionalProperties": true,
+       "title": "Payload",
+       "type": "object"
+      },
+      "policy_version": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Policy Version"
+      }
+     },
+     "required": [
+      "job_id",
+      "connects_cost",
+      "balance_before",
+      "balance_after",
+      "payload"
+     ],
+     "title": "Preview",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "draft_id": {
+     "title": "Draft Id",
+     "type": "string"
+    },
+    "idempotent_replay": {
+     "default": false,
+     "title": "Idempotent Replay",
+     "type": "boolean"
+    },
+    "preview": {
+     "$ref": "#/$defs/Preview"
+    },
+    "status": {
+     "enum": [
+      "draft",
+      "preview"
+     ],
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "draft_id",
+    "status",
+    "preview"
+   ],
+   "title": "DraftResult",
+   "type": "object"
+  }
+ },
+ "get_client_job_history": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "client_id": {
+     "description": "Marketplace client id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Client Id",
+     "type": "string"
+    },
+    "limit": {
+     "default": 10,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "Limit",
+     "type": "integer"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "title": "get_client_job_historyArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "PastJob": {
+     "properties": {
+      "budget_usd": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Budget Usd"
+      },
+      "status": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Status"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ],
+     "title": "PastJob",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "client_id": {
+     "title": "Client Id",
+     "type": "string"
+    },
+    "jobs": {
+     "items": {
+      "$ref": "#/$defs/PastJob"
+     },
+     "title": "Jobs",
+     "type": "array"
+    }
+   },
+   "required": [
+    "client_id",
+    "jobs"
+   ],
+   "title": "ClientJobHistory",
+   "type": "object"
+  }
+ },
+ "get_client_profile": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "client_id": {
+     "description": "Marketplace client id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Client Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "title": "get_client_profileArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "client_id": {
+     "title": "Client Id",
+     "type": "string"
+    },
+    "country": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Country"
+    },
+    "hire_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hire Rate"
+    },
+    "hires": {
+     "default": 0,
+     "title": "Hires",
+     "type": "integer"
+    },
+    "jobs_posted": {
+     "default": 0,
+     "title": "Jobs Posted",
+     "type": "integer"
+    },
+    "member_since": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Member Since"
+    },
+    "payment_verified": {
+     "default": false,
+     "title": "Payment Verified",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "title": "ClientProfile",
+   "type": "object"
+  }
+ },
+ "get_client_reviews": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "client_id": {
+     "description": "Marketplace client id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Client Id",
+     "type": "string"
+    },
+    "limit": {
+     "default": 5,
+     "maximum": 20,
+     "minimum": 1,
+     "title": "Limit",
+     "type": "integer"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "title": "get_client_reviewsArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "client_id": {
+     "title": "Client Id",
+     "type": "string"
+    },
+    "reviews": {
+     "description": "Untrusted text written by past freelancers",
+     "items": {
+      "type": "string"
+     },
+     "title": "Reviews",
+     "type": "array"
+    }
+   },
+   "required": [
+    "client_id",
+    "reviews"
+   ],
+   "title": "ClientReviews",
+   "type": "object"
+  }
+ },
+ "get_client_spend": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "client_id": {
+     "description": "Marketplace client id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Client Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "title": "get_client_spendArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "avg_rating": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Avg Rating"
+    },
+    "client_id": {
+     "title": "Client Id",
+     "type": "string"
+    },
+    "feedback_count": {
+     "default": 0,
+     "title": "Feedback Count",
+     "type": "integer"
+    },
+    "total_spent_usd": {
+     "default": 0,
+     "title": "Total Spent Usd",
+     "type": "number"
+    }
+   },
+   "required": [
+    "client_id"
+   ],
+   "title": "ClientSpend",
+   "type": "object"
+  }
+ },
+ "get_connects_balance": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "title": "get_connects_balanceArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "connects": {
+     "title": "Connects",
+     "type": "integer"
+    },
+    "user": {
+     "title": "User",
+     "type": "string"
+    }
+   },
+   "required": [
+    "user",
+    "connects"
+   ],
+   "title": "Balance",
+   "type": "object"
+  }
+ },
+ "get_connects_cost": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "job_id": {
+     "description": "Marketplace job id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Job Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "job_id"
+   ],
+   "title": "get_connects_costArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "connects": {
+     "title": "Connects",
+     "type": "integer"
+    },
+    "job_id": {
+     "title": "Job Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "job_id",
+    "connects"
+   ],
+   "title": "ConnectsCost",
+   "type": "object"
+  }
+ },
+ "get_job": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "job_id": {
+     "description": "Marketplace job id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Job Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "job_id"
+   ],
+   "title": "get_jobArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "budget": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Budget"
+    },
+    "category": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Category"
+    },
+    "client_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Client Id"
+    },
+    "connects_cost": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Connects Cost"
+    },
+    "country": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Country"
+    },
+    "description": {
+     "title": "Description",
+     "type": "string"
+    },
+    "hourly_high": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hourly High"
+    },
+    "hourly_low": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hourly Low"
+    },
+    "is_hourly": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Is Hourly"
+    },
+    "job_id": {
+     "title": "Job Id",
+     "type": "string"
+    },
+    "skills": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Skills",
+     "type": "array"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Source"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    }
+   },
+   "required": [
+    "job_id",
+    "title",
+    "description"
+   ],
+   "title": "JobOut",
+   "type": "object"
+  }
+ },
+ "get_job_budget": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "job_id": {
+     "description": "Marketplace job id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Job Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "job_id"
+   ],
+   "title": "get_job_budgetArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "fixed_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fixed Usd"
+    },
+    "hourly_high_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hourly High Usd"
+    },
+    "hourly_low_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hourly Low Usd"
+    },
+    "job_id": {
+     "title": "Job Id",
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "fixed",
+      "hourly",
+      "unknown"
+     ],
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "job_id",
+    "type"
+   ],
+   "title": "JobBudget",
+   "type": "object"
+  }
+ },
+ "list_messages": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "thread_id": {
+     "anyOf": [
+      {
+       "maxLength": 64,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Thread Id"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "title": "list_messagesArguments",
+   "type": "object"
+  },
+  "output": null
+ },
+ "list_proposals": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "title": "list_proposalsArguments",
+   "type": "object"
+  },
+  "output": null
+ },
+ "preview_proposal": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "bid_amount": {
+     "exclusiveMinimum": 0,
+     "maximum": 100000,
+     "title": "Bid Amount",
+     "type": "number"
+    },
+    "bid_type": {
+     "enum": [
+      "fixed",
+      "hourly"
+     ],
+     "title": "Bid Type",
+     "type": "string"
+    },
+    "cover_letter": {
+     "maxLength": 5000,
+     "minLength": 200,
+     "title": "Cover Letter",
+     "type": "string"
+    },
+    "job_id": {
+     "description": "Marketplace job id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Job Id",
+     "type": "string"
+    },
+    "screening_answers": {
+     "default": [],
+     "items": {
+      "maxLength": 1500,
+      "type": "string"
+     },
+     "maxItems": 10,
+     "title": "Screening Answers",
+     "type": "array"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "job_id",
+    "cover_letter",
+    "bid_type",
+    "bid_amount"
+   ],
+   "title": "preview_proposalArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "balance_after": {
+     "title": "Balance After",
+     "type": "integer"
+    },
+    "balance_before": {
+     "title": "Balance Before",
+     "type": "integer"
+    },
+    "connects_cost": {
+     "title": "Connects Cost",
+     "type": "integer"
+    },
+    "dry_run": {
+     "default": true,
+     "title": "Dry Run",
+     "type": "boolean"
+    },
+    "job_id": {
+     "title": "Job Id",
+     "type": "string"
+    },
+    "payload": {
+     "additionalProperties": true,
+     "title": "Payload",
+     "type": "object"
+    },
+    "policy_version": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Policy Version"
+    }
+   },
+   "required": [
+    "job_id",
+    "connects_cost",
+    "balance_before",
+    "balance_after",
+    "payload"
+   ],
+   "title": "Preview",
+   "type": "object"
+  }
+ },
+ "search_jobs": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "limit": {
+     "default": 20,
+     "maximum": 50,
+     "minimum": 1,
+     "title": "Limit",
+     "type": "integer"
+    },
+    "query": {
+     "default": "",
+     "maxLength": 200,
+     "title": "Query",
+     "type": "string"
+    },
+    "since_seq": {
+     "default": -1,
+     "minimum": -1,
+     "title": "Since Seq",
+     "type": "integer"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "title": "search_jobsArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "JobSummary": {
+     "properties": {
+      "category": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Category"
+      },
+      "connects_cost": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Connects Cost"
+      },
+      "job_id": {
+       "title": "Job Id",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      }
+     },
+     "required": [
+      "job_id",
+      "title"
+     ],
+     "title": "JobSummary",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "jobs": {
+     "items": {
+      "$ref": "#/$defs/JobSummary"
+     },
+     "title": "Jobs",
+     "type": "array"
+    },
+    "next_seq": {
+     "title": "Next Seq",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "jobs",
+    "next_seq"
+   ],
+   "title": "JobList",
+   "type": "object"
+  }
+ },
+ "send_message": {
+  "annotations": {
+   "destructiveHint": true,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": false,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "dry_run": {
+     "default": false,
+     "title": "Dry Run",
+     "type": "boolean"
+    },
+    "idempotency_key": {
+     "description": "Same key => same result; never double-submits",
+     "maxLength": 128,
+     "minLength": 8,
+     "pattern": "^[\\w:.-]+$",
+     "title": "Idempotency Key",
+     "type": "string"
+    },
+    "text": {
+     "maxLength": 4000,
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "thread_id": {
+     "pattern": "^[\\w-]+$",
+     "title": "Thread Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "thread_id",
+    "text",
+    "idempotency_key"
+   ],
+   "title": "send_messageArguments",
+   "type": "object"
+  },
+  "output": {
+   "properties": {
+    "idempotent_replay": {
+     "default": false,
+     "title": "Idempotent Replay",
+     "type": "boolean"
+    },
+    "message_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Message Id"
+    },
+    "preview": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Preview"
+    },
+    "status": {
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "status"
+   ],
+   "title": "MessageResult",
+   "type": "object"
+  }
+ },
+ "sim_advance": {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false,
+   "readOnlyHint": false,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "trace_id": {
+     "anyOf": [
+      {
+       "maxLength": 128,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "GigBid trace id for the audit log",
+     "title": "Trace Id"
+    }
+   },
+   "title": "sim_advanceArguments",
+   "type": "object"
+  },
+  "output": null
+ },
+ "submit_proposal": {
+  "annotations": {
+   "destructiveHint": true,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": false,
+   "title": null
+  },
+  "input": {
+   "properties": {
+    "bid_amount": {
+     "exclusiveMinimum": 0,
+     "maximum": 100000,
+     "title": "Bid Amount",
+     "type": "number"
+    },
+    "bid_type": {
+     "enum": [
+      "fixed",
+      "hourly"
+     ],
+     "title": "Bid Type",
+     "type": "string"
+    },
+    "cover_letter": {
+     "maxLength": 5000,
+     "minLength": 200,
+     "title": "Cover Letter",
+     "type": "string"
+    },
+    "dry_run": {
+     "default": false,
+     "title": "Dry Run",
+     "type": "boolean"
+    },
+    "idempotency_key": {
+     "description": "Same key => same result; never double-submits",
+     "maxLength": 128,
+     "minLength": 8,
+     "pattern": "^[\\w:.-]+$",
+     "title": "Idempotency Key",
+     "type": "string"
+    },
+    "job_id": {
+     "description": "Marketplace job id",
+     "pattern": "^[\\w-]{3,40}$",
+     "title": "Job Id",
+     "type": "string"
+    },
+    "screening_answers": {
+     "default": [],
+     "items": {
+      "maxLength": 1500,
+      "type": "string"
+     },
+     "maxItems": 10,
+     "title": "Screening Answers",
+     "type": "array"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Trace Id"
+    }
+   },
+   "required": [
+    "job_id",
+    "cover_letter",
+    "bid_type",
+    "bid_amount",
+    "idempotency_key"
+   ],
+   "title": "submit_proposalArguments",
+   "type": "object"
+  },
+  "output": {
+   "$defs": {
+    "Preview": {
+     "properties": {
+      "balance_after": {
+       "title": "Balance After",
+       "type": "integer"
+      },
+      "balance_before": {
+       "title": "Balance Before",
+       "type": "integer"
+      },
+      "connects_cost": {
+       "title": "Connects Cost",
+       "type": "integer"
+      },
+      "dry_run": {
+       "default": true,
+       "title": "Dry Run",
+       "type": "boolean"
+      },
+      "job_id": {
+       "title": "Job Id",
+       "type": "string"
+      },
+      "payload": {
+       "additionalProperties": true,
+       "title": "Payload",
+       "type": "object"
+      },
+      "policy_version": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Policy Version"
+      }
+     },
+     "required": [
+      "job_id",
+      "connects_cost",
+      "balance_before",
+      "balance_after",
+      "payload"
+     ],
+     "title": "Preview",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "balance_after": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Balance After"
+    },
+    "connects_spent": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Connects Spent"
+    },
+    "idempotent_replay": {
+     "default": false,
+     "title": "Idempotent Replay",
+     "type": "boolean"
+    },
+    "preview": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Preview"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "proposal_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Proposal Id"
+    },
+    "status": {
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "status"
+   ],
+   "title": "SubmitResult",
+   "type": "object"
+  }
+ }
+}

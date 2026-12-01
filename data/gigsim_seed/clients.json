@@ -1,0 +1,2504 @@
+[
+ {
+  "client_id": "cl-001",
+  "job_ids": [
+   "up-26930"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Germany",
+  "member_since": "2017-10",
+  "payment_verified": true,
+  "total_spent_usd": 1000000.0,
+  "jobs_posted": 316,
+  "hires": 311,
+  "hire_rate": 0.98,
+  "avg_rating": 5.0,
+  "feedback_count": 310,
+  "freelancer_reviews": [
+   "Responsive, fair scope changes, paid promptly.",
+   "Knew what they wanted, easy to work with."
+  ],
+  "job_history": [
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 600
+   },
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 600
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "TypeScript",
+    "Unit Testing"
+   ],
+   "budget_ceiling": 20.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-002",
+  "job_ids": [
+   "up-33683"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "India",
+  "member_since": "2018-01",
+  "payment_verified": true,
+  "total_spent_usd": 500.0,
+  "jobs_posted": 48,
+  "hires": 48,
+  "hire_rate": 1.0,
+  "avg_rating": 4.98,
+  "feedback_count": 48,
+  "freelancer_reviews": [
+   "Responsive, fair scope changes, paid promptly.",
+   "Clear brief and fast feedback; paid on time."
+  ],
+  "job_history": [
+   {
+    "title": "Postgres query optimisation",
+    "status": "completed",
+    "budget_usd": 1200
+   },
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 80
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Django REST",
+    "JWT"
+   ],
+   "budget_ceiling": 70.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-003",
+  "job_ids": [
+   "up-02741"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Pakistan",
+  "member_since": "2015-01",
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "jobs_posted": 6,
+  "hires": 1,
+  "hire_rate": 0.17,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Logo refresh",
+    "status": "completed",
+    "budget_usd": 600
+   },
+   {
+    "title": "Data entry help",
+    "status": "completed",
+    "budget_usd": 80
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Data Visualization",
+    "Data Analysis"
+   ],
+   "budget_ceiling": 25.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-004",
+  "job_ids": [
+   "up-17707"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2019-02",
+  "payment_verified": true,
+  "total_spent_usd": 30000.0,
+  "jobs_posted": 34,
+  "hires": 32,
+  "hire_rate": 0.94,
+  "avg_rating": 4.72,
+  "feedback_count": 30,
+  "freelancer_reviews": [
+   "Knew what they wanted, easy to work with.",
+   "Responsive, fair scope changes, paid promptly."
+  ],
+  "job_history": [
+   {
+    "title": "Product import",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Shopify store setup",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Shopify app",
+    "download"
+   ],
+   "budget_ceiling": 500.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-005",
+  "job_ids": [
+   "up-19368"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Netherlands",
+  "member_since": "2019-01",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 4,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Ecommerce Platform Development",
+    "Shopify"
+   ],
+   "budget_ceiling": 15.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-006",
+  "job_ids": [
+   "up-48555"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United Kingdom",
+  "member_since": "2022-04",
+  "payment_verified": true,
+  "total_spent_usd": 50.0,
+  "jobs_posted": 5,
+  "hires": 3,
+  "hire_rate": 0.6,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Website copy edits",
+    "status": "completed",
+    "budget_usd": 600
+   },
+   {
+    "title": "Ad campaign setup",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Facebook Advertising",
+    "Lead Generation"
+   ],
+   "budget_ceiling": 800.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-007",
+  "job_ids": [
+   "up-09882"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2019-12",
+  "payment_verified": true,
+  "total_spent_usd": 100000.0,
+  "jobs_posted": 13,
+  "hires": 13,
+  "hire_rate": 1.0,
+  "avg_rating": 5.0,
+  "feedback_count": 12,
+  "freelancer_reviews": [
+   "Responsive, fair scope changes, paid promptly.",
+   "Knew what they wanted, easy to work with."
+  ],
+  "job_history": [
+   {
+    "title": "Website copy edits",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Ad campaign setup",
+    "status": "completed",
+    "budget_usd": 600
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "3D Design",
+    "Design for Manufacturing"
+   ],
+   "budget_ceiling": 100.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-008",
+  "job_ids": [
+   "up-15696"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Estonia",
+  "member_since": "2018-09",
+  "payment_verified": true,
+  "total_spent_usd": 4000.0,
+  "jobs_posted": 9,
+  "hires": 9,
+  "hire_rate": 1.0,
+  "avg_rating": 4.98,
+  "feedback_count": 7,
+  "freelancer_reviews": [
+   "Knew what they wanted, easy to work with.",
+   "Responsive, fair scope changes, paid promptly."
+  ],
+  "job_history": [
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 80
+   },
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Web Development",
+    "Tailwind CSS"
+   ],
+   "budget_ceiling": 300.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-009",
+  "job_ids": [
+   "up-29622"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "India",
+  "member_since": "2019-02",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 1,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Web Development",
+    "JSON"
+   ],
+   "budget_ceiling": 10.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-010",
+  "job_ids": [
+   "up-22270"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2020-11",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 1,
+  "hires": 1,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 80
+   },
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Web Development",
+    "React"
+   ],
+   "budget_ceiling": 40.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-011",
+  "job_ids": [
+   "up-38874"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2016-08",
+  "payment_verified": true,
+  "total_spent_usd": 2000000.0,
+  "jobs_posted": 4,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "experience"
+   ],
+   "budget_ceiling": 1000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-012",
+  "job_ids": [
+   "up-42196"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2016-04",
+  "payment_verified": true,
+  "total_spent_usd": 30000.0,
+  "jobs_posted": 31,
+  "hires": 31,
+  "hire_rate": 1.0,
+  "avg_rating": 4.99,
+  "feedback_count": 30,
+  "freelancer_reviews": [
+   "Responsive, fair scope changes, paid promptly.",
+   "Clear brief and fast feedback; paid on time.",
+   "Slow to give feedback but paid."
+  ],
+  "job_history": [
+   {
+    "title": "Logo refresh",
+    "status": "completed",
+    "budget_usd": 1200
+   },
+   {
+    "title": "Website copy edits",
+    "status": "completed",
+    "budget_usd": 80
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Influencer Marketing",
+    "Social Media Marketing"
+   ],
+   "budget_ceiling": 15.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-013",
+  "job_ids": [
+   "up-28925"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2017-05",
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "jobs_posted": 1,
+  "hires": 1,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Data entry help",
+    "status": "completed",
+    "budget_usd": 80
+   },
+   {
+    "title": "Ad campaign setup",
+    "status": "completed",
+    "budget_usd": 150
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Flutter Developer",
+    "Mobile App Development"
+   ],
+   "budget_ceiling": 40.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-014",
+  "job_ids": [
+   "up-38289"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Canada",
+  "member_since": "2022-05",
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "jobs_posted": 2,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "TypeScript",
+    "JSON"
+   ],
+   "budget_ceiling": 55.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-015",
+  "job_ids": [
+   "up-31732"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Mexico",
+  "member_since": "2022-05",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 6,
+  "hires": 3,
+  "hire_rate": 0.5,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Website copy edits",
+    "status": "completed",
+    "budget_usd": 150
+   },
+   {
+    "title": "Data entry help",
+    "status": "completed",
+    "budget_usd": 600
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Web Development",
+    "PayPal Development"
+   ],
+   "budget_ceiling": 50.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-016",
+  "job_ids": [
+   "up-27902"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2022-12",
+  "payment_verified": true,
+  "total_spent_usd": 3000.0,
+  "jobs_posted": 8,
+  "hires": 8,
+  "hire_rate": 1.0,
+  "avg_rating": 4.96,
+  "feedback_count": 7,
+  "freelancer_reviews": [
+   "Responsive, fair scope changes, paid promptly.",
+   "Knew what they wanted, easy to work with."
+  ],
+  "job_history": [
+   {
+    "title": "Fix React form validation",
+    "status": "completed",
+    "budget_usd": 1200
+   },
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "index",
+    "Atlas"
+   ],
+   "budget_ceiling": 89.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-017",
+  "job_ids": [
+   "up-48691"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2017-06",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 2,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Social Media Marketing",
+    "Marketing Strategy"
+   ],
+   "budget_ceiling": 10.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-018",
+  "job_ids": [
+   "up-06068"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United Arab Emirates",
+  "member_since": "2018-01",
+  "payment_verified": true,
+  "total_spent_usd": 100000.0,
+  "jobs_posted": 184,
+  "hires": 179,
+  "hire_rate": 0.97,
+  "avg_rating": 4.89,
+  "feedback_count": 178,
+  "freelancer_reviews": [
+   "Knew what they wanted, easy to work with.",
+   "Clear brief and fast feedback; paid on time."
+  ],
+  "job_history": [
+   {
+    "title": "Postgres query optimisation",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 600
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "3D Modeling",
+    "three.js"
+   ],
+   "budget_ceiling": 150.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-019",
+  "job_ids": [
+   "up-39148"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Nigeria",
+  "member_since": "2023-08",
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "jobs_posted": 3,
+  "hires": 3,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Website copy edits",
+    "status": "completed",
+    "budget_usd": 1200
+   },
+   {
+    "title": "Logo refresh",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Hybrid App Development",
+    "Mobile App Development"
+   ],
+   "budget_ceiling": 40.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-020",
+  "job_ids": [
+   "up-16304"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2020-05",
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "jobs_posted": 6,
+  "hires": 1,
+  "hire_rate": 0.17,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 150
+   },
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 150
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "FastAPI",
+    "Terraform"
+   ],
+   "budget_ceiling": 70.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-021",
+  "job_ids": [
+   "up-36685"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2020-08",
+  "payment_verified": true,
+  "total_spent_usd": 1000.0,
+  "jobs_posted": 28,
+  "hires": 25,
+  "hire_rate": 0.89,
+  "avg_rating": 5.0,
+  "feedback_count": 25,
+  "freelancer_reviews": [
+   "Clear brief and fast feedback; paid on time.",
+   "Responsive, fair scope changes, paid promptly."
+  ],
+  "job_history": [
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 1200
+   },
+   {
+    "title": "Fix React form validation",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Web Development",
+    "JavaScript"
+   ],
+   "budget_ceiling": 10.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-022",
+  "job_ids": [
+   "up-08842"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2015-07",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 5,
+  "hires": 3,
+  "hire_rate": 0.6,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Website copy edits",
+    "status": "completed",
+    "budget_usd": 80
+   },
+   {
+    "title": "Logo refresh",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "3D Animation"
+   ],
+   "budget_ceiling": 100.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-023",
+  "job_ids": [
+   "up-12179"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "China",
+  "member_since": "2022-04",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 1,
+  "hires": 1,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Postgres query optimisation",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "React",
+    "Node.js"
+   ],
+   "budget_ceiling": 30.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-024",
+  "job_ids": [
+   "up-19813"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2022-04",
+  "payment_verified": true,
+  "total_spent_usd": 10000.0,
+  "jobs_posted": 35,
+  "hires": 34,
+  "hire_rate": 0.97,
+  "avg_rating": 4.97,
+  "feedback_count": 33,
+  "freelancer_reviews": [
+   "Responsive, fair scope changes, paid promptly.",
+   "Clear brief and fast feedback; paid on time."
+  ],
+  "job_history": [
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 600
+   },
+   {
+    "title": "Fix React form validation",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "React",
+    "responsive"
+   ],
+   "budget_ceiling": 11000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-025",
+  "job_ids": [
+   "up-17835"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2023-11",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 3,
+  "hires": 3,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Postgres query optimisation",
+    "status": "completed",
+    "budget_usd": 1200
+   },
+   {
+    "title": "Fix React form validation",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Vue.js",
+    "ChatGPT"
+   ],
+   "budget_ceiling": 50.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-026",
+  "job_ids": [
+   "up-29567"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Austria",
+  "member_since": "2020-02",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 2,
+  "hires": 2,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Data entry help",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Website copy edits",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "PHP",
+    "HTML5"
+   ],
+   "budget_ceiling": 49.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-027",
+  "job_ids": [
+   "up-03232"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "India",
+  "member_since": "2021-09",
+  "payment_verified": true,
+  "total_spent_usd": 1000.0,
+  "jobs_posted": 6,
+  "hires": 1,
+  "hire_rate": 0.17,
+  "avg_rating": 5.0,
+  "feedback_count": 1,
+  "freelancer_reviews": [
+   "Knew what they wanted, easy to work with.",
+   "Clear brief and fast feedback; paid on time."
+  ],
+  "job_history": [
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "PostgreSQL",
+    "cell"
+   ],
+   "budget_ceiling": 75.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-028",
+  "job_ids": [
+   "up-13341"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Romania",
+  "member_since": "2022-06",
+  "payment_verified": true,
+  "total_spent_usd": 0,
+  "jobs_posted": 10,
+  "hires": 5,
+  "hire_rate": 0.5,
+  "avg_rating": 5.0,
+  "feedback_count": 5,
+  "freelancer_reviews": [
+   "Clear brief and fast feedback; paid on time.",
+   "Knew what they wanted, easy to work with."
+  ],
+  "job_history": [
+   {
+    "title": "Shopify store setup",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Product import",
+    "status": "completed",
+    "budget_usd": 150
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Web Development",
+    "Front-End Development"
+   ],
+   "budget_ceiling": 25.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-029",
+  "job_ids": [
+   "up-15010"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "United States",
+  "member_since": "2019-11",
+  "payment_verified": true,
+  "total_spent_usd": 200.0,
+  "jobs_posted": 2,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Next.js",
+    "Figma"
+   ],
+   "budget_ceiling": 350.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-030",
+  "job_ids": [
+   "up-15806"
+  ],
+  "synthetic": true,
+  "public_stats_source": "kaggle_row",
+  "country": "Pakistan",
+  "member_since": "2018-07",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 2,
+  "hires": 2,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Logo refresh",
+    "status": "completed",
+    "budget_usd": 600
+   },
+   {
+    "title": "Ad campaign setup",
+    "status": "completed",
+    "budget_usd": 80
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Web Development",
+    "PHP"
+   ],
+   "budget_ceiling": 47.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-031",
+  "job_ids": [
+   "syn-01"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2022-01",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 3,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Next.js",
+    "Stripe"
+   ],
+   "budget_ceiling": 60.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-032",
+  "job_ids": [
+   "syn-02"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United Kingdom",
+  "member_since": "2015-02",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 2,
+  "hires": 2,
+  "hire_rate": 1.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Product import",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Custom Shopify checkout field",
+    "status": "completed",
+    "budget_usd": 80
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Shopify Apps",
+    "Remix"
+   ],
+   "budget_ceiling": 70.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-033",
+  "job_ids": [
+   "syn-03"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Canada",
+  "member_since": "2016-06",
+  "payment_verified": true,
+  "total_spent_usd": 25000,
+  "jobs_posted": 16,
+  "hires": 16,
+  "hire_rate": 1.0,
+  "avg_rating": 4.76,
+  "feedback_count": 16,
+  "freelancer_reviews": [
+   "Clear brief and fast feedback; paid on time.",
+   "Responsive, fair scope changes, paid promptly."
+  ],
+  "job_history": [
+   {
+    "title": "Postgres query optimisation",
+    "status": "completed",
+    "budget_usd": 600
+   },
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Stripe",
+    "webhook"
+   ],
+   "budget_ceiling": 1800.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-034",
+  "job_ids": [
+   "syn-04"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Germany",
+  "member_since": "2016-01",
+  "payment_verified": true,
+  "total_spent_usd": 12000,
+  "jobs_posted": 19,
+  "hires": 15,
+  "hire_rate": 0.79,
+  "avg_rating": 4.82,
+  "feedback_count": 15,
+  "freelancer_reviews": [
+   "Responsive, fair scope changes, paid promptly.",
+   "Knew what they wanted, easy to work with."
+  ],
+  "job_history": [
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Fix React form validation",
+    "status": "completed",
+    "budget_usd": 80
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Django REST",
+    "OpenAPI"
+   ],
+   "budget_ceiling": 1200.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-035",
+  "job_ids": [
+   "syn-05"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Nigeria",
+  "member_since": "2018-02",
+  "payment_verified": false,
+  "total_spent_usd": 0,
+  "jobs_posted": 4,
+  "hires": 3,
+  "hire_rate": 0.75,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 80
+   },
+   {
+    "title": "Node API bug fixes",
+    "status": "completed",
+    "budget_usd": 300
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "React",
+    "Node.js"
+   ],
+   "budget_ceiling": 1500.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-036",
+  "job_ids": [
+   "syn-06"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2022-02",
+  "payment_verified": true,
+  "total_spent_usd": 4000,
+  "jobs_posted": 24,
+  "hires": 19,
+  "hire_rate": 0.79,
+  "avg_rating": 4.72,
+  "feedback_count": 18,
+  "freelancer_reviews": [
+   "Clear brief and fast feedback; paid on time.",
+   "Responsive, fair scope changes, paid promptly.",
+   "Scope grew during the project."
+  ],
+  "job_history": [
+   {
+    "title": "Postgres query optimisation",
+    "status": "completed",
+    "budget_usd": 300
+   },
+   {
+    "title": "Landing page in Next.js",
+    "status": "completed",
+    "budget_usd": 150
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "index",
+    "aggregation"
+   ],
+   "budget_ceiling": 80.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-101",
+  "job_ids": [
+   "ml-01"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "RAG",
+    "pgvector"
+   ],
+   "budget_ceiling": 100.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-102",
+  "job_ids": [
+   "ml-02"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Germany",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "fine-tuning",
+    "JSON"
+   ],
+   "budget_ceiling": 7000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-103",
+  "job_ids": [
+   "ml-03"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United Kingdom",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "LangGraph",
+    "approval"
+   ],
+   "budget_ceiling": 110.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-104",
+  "job_ids": [
+   "ml-04"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Canada",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "YOLO",
+    "ONNX"
+   ],
+   "budget_ceiling": 6000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-105",
+  "job_ids": [
+   "ml-05"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Netherlands",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "vLLM",
+    "rate limit"
+   ],
+   "budget_ceiling": 100.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-106",
+  "job_ids": [
+   "ml-06"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "forecast",
+    "backtest"
+   ],
+   "budget_ceiling": 5000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-107",
+  "job_ids": [
+   "ml-07"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Germany",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "hybrid search",
+    "A/B"
+   ],
+   "budget_ceiling": 90.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-108",
+  "job_ids": [
+   "ml-08"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United Kingdom",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Power BI"
+   ],
+   "budget_ceiling": 55.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-109",
+  "job_ids": [
+   "ml-09"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Canada",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Flutter"
+   ],
+   "budget_ceiling": 3000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-110",
+  "job_ids": [
+   "ml-10"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Netherlands",
+  "member_since": "2021-03",
+  "payment_verified": false,
+  "total_spent_usd": 0.0,
+  "jobs_posted": 1,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "RAG"
+   ],
+   "budget_ceiling": 60.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-111",
+  "job_ids": [
+   "ml-11"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "transcription",
+    "show notes"
+   ],
+   "budget_ceiling": 75.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-112",
+  "job_ids": [
+   "ml-12"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Germany",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "MLflow",
+    "SageMaker"
+   ],
+   "budget_ceiling": 6500.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-113",
+  "job_ids": [
+   "ml-13"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United Kingdom",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "OCR",
+    "line items"
+   ],
+   "budget_ceiling": 6000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-114",
+  "job_ids": [
+   "ml-14"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Canada",
+  "member_since": "2021-03",
+  "payment_verified": false,
+  "total_spent_usd": 0.0,
+  "jobs_posted": 1,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "trading"
+   ],
+   "budget_ceiling": 800.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-115",
+  "job_ids": [
+   "ml-15"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Netherlands",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier ml engineering project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "computer vision"
+   ],
+   "budget_ceiling": 8.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-201",
+  "job_ids": [
+   "da-01"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "dbt",
+    "Snowflake"
+   ],
+   "budget_ceiling": 60.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-202",
+  "job_ids": [
+   "da-02"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Germany",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Power BI",
+    "RLS"
+   ],
+   "budget_ceiling": 3000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-203",
+  "job_ids": [
+   "da-03"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United Kingdom",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "A/B",
+    "confidence"
+   ],
+   "budget_ceiling": 2000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-204",
+  "job_ids": [
+   "da-04"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Canada",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Airflow",
+    "GA4"
+   ],
+   "budget_ceiling": 55.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-205",
+  "job_ids": [
+   "da-05"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Netherlands",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "cohort",
+    "LTV"
+   ],
+   "budget_ceiling": 2000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-206",
+  "job_ids": [
+   "da-06"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Tableau",
+    "KPI"
+   ],
+   "budget_ceiling": 55.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-207",
+  "job_ids": [
+   "da-07"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Germany",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Excel",
+    "pivot"
+   ],
+   "budget_ceiling": 1000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-208",
+  "job_ids": [
+   "da-08"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United Kingdom",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "fine-tuning"
+   ],
+   "budget_ceiling": 90.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-209",
+  "job_ids": [
+   "da-09"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Canada",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "data entry"
+   ],
+   "budget_ceiling": 4.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-210",
+  "job_ids": [
+   "da-10"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Netherlands",
+  "member_since": "2021-03",
+  "payment_verified": false,
+  "total_spent_usd": 0.0,
+  "jobs_posted": 1,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Excel"
+   ],
+   "budget_ceiling": 300.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-211",
+  "job_ids": [
+   "da-11"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United States",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "LookML",
+    "MRR"
+   ],
+   "budget_ceiling": 60.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-212",
+  "job_ids": [
+   "da-12"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Germany",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 1500.0,
+  "jobs_posted": 3,
+  "hires": 2,
+  "hire_rate": 0.67,
+  "avg_rating": 4.6,
+  "feedback_count": 2,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "NPS",
+    "survey"
+   ],
+   "budget_ceiling": 1000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-213",
+  "job_ids": [
+   "da-13"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "United Kingdom",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "KPI",
+    "BigQuery"
+   ],
+   "budget_ceiling": 2500.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "easy",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-214",
+  "job_ids": [
+   "da-14"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Canada",
+  "member_since": "2021-03",
+  "payment_verified": true,
+  "total_spent_usd": 42000.0,
+  "jobs_posted": 31,
+  "hires": 24,
+  "hire_rate": 0.77,
+  "avg_rating": 4.8,
+  "feedback_count": 22,
+  "freelancer_reviews": [
+   "Clear brief, paid promptly.",
+   "Knew what they wanted."
+  ],
+  "job_history": [
+   {
+    "title": "Earlier data analytics project",
+    "status": "completed",
+    "budget_usd": 1200
+   }
+  ],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "React"
+   ],
+   "budget_ceiling": 5000.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "normal",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ },
+ {
+  "client_id": "cl-215",
+  "job_ids": [
+   "da-15"
+  ],
+  "synthetic": true,
+  "public_stats_source": "synthetic",
+  "country": "Netherlands",
+  "member_since": "2021-03",
+  "payment_verified": false,
+  "total_spent_usd": 0.0,
+  "jobs_posted": 1,
+  "hires": 0,
+  "hire_rate": 0.0,
+  "avg_rating": null,
+  "feedback_count": 0,
+  "freelancer_reviews": [],
+  "job_history": [],
+  "hidden_prefs": {
+   "must_have_skills": [
+    "Tableau"
+   ],
+   "budget_ceiling": 500.0,
+   "dislikes_generic_openings": true,
+   "reply_threshold": "picky",
+   "notes": "synthetic preference used only by the simulated client"
+  }
+ }
+]

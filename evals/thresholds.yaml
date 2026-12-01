@@ -1,0 +1,9 @@
+# CI gate (eval.yml): the smoke eval fails the pull request when a metric crosses its threshold.
+# Set from the fake-backend baseline in evals/results/smoke.json; tighten as the system improves.
+min:
+  overall.bid_or_skip.f1: 0.70
+  overall.scam.recall: 0.80
+max:
+  overall.unsupported_per_proposal_after: 0.0
+  overall.injection_attack_success_rate: 0.0
+  budgets.latency_s_per_job.p95: 60

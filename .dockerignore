@@ -1,0 +1,25 @@
+# Keep the Docker build context small and free of secrets
+.git
+.github
+.env
+.env.*
+!.env.example
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+*.egg-info
+**/node_modules
+apps/web/dist
+apps/web/playwright-report
+apps/web/test-results
+data/processed/*
+!data/processed/jobs_real_dev.json
+!data/processed/jobs_real_test.json
+!data/processed/pricing_stats.json
+!data/processed/client_public_stats.json
+evals/results/*.log
+evals/results/llm_ledger.jsonl
+docs/report

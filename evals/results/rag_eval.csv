@@ -1,0 +1,8 @@
+variant,n_jobs,recall@5,mrr,ndcg@10,secs_per_job,claim_rate_relevant,claim_rate_irrelevant
+v0_naive,20,0.75,0.772,0.768,1.672,,
+v1_decompose,20,0.8,0.742,0.749,1.931,,
+v2_hybrid_whole,20,0.817,0.793,0.772,0.092,,
+v2_hybrid,20,0.867,0.764,0.753,0.079,,
+v7_hyde,20,0.792,0.833,0.746,1.606,,
+v8_corrective,20,0.775,0.817,0.778,1.286,0.862,0.294
+v8_corrective_hyde,20,0.85,0.772,0.764,0.764,0.777,0.191

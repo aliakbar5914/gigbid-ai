@@ -1,0 +1,8 @@
+# GigBid background worker (Arq on Redis): scouting saved searches + long agent runs.
+# Needs REDIS_URL. Thin wrapper over the shared image (build that first, see Dockerfile.api).
+#   docker build -f infra/docker/Dockerfile.worker -t gigbid-worker .
+ARG BASE_IMAGE=gigbid-python:local
+FROM ${BASE_IMAGE}
+# The worker has no HTTP port, so the API health check from the base image does not apply.
+HEALTHCHECK NONE
+CMD ["arq", "worker.tasks.WorkerSettings"]

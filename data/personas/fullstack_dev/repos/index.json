@@ -1,0 +1,45 @@
+[
+ {
+  "id": "repo-01",
+  "name": "subscription-webhooks",
+  "description": "Idempotent Stripe webhook handling for a Next.js subscription app.",
+  "skills": [
+   "Next.js",
+   "TypeScript",
+   "Stripe",
+   "Prisma",
+   "webhooks"
+  ],
+  "date": "2024-02",
+  "related_case_study": "cs-01",
+  "synthetic": true
+ },
+ {
+  "id": "repo-02",
+  "name": "download-links",
+  "description": "Signed, expiring download links delivered after an order is paid.",
+  "skills": [
+   "Shopify apps",
+   "Remix",
+   "Node.js",
+   "S3",
+   "webhooks"
+  ],
+  "date": "2023-09",
+  "related_case_study": "cs-02",
+  "synthetic": true
+ },
+ {
+  "id": "repo-03",
+  "name": "rep-orders",
+  "description": "Sales-rep ordering endpoints for the Hendricks warehouse app.",
+  "skills": [
+   "Django",
+   "Django REST Framework",
+   "JWT"
+  ],
+  "date": "2023-05",
+  "related_case_study": "cs-03",
+  "synthetic": true
+ }
+]

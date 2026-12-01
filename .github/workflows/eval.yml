@@ -1,0 +1,22 @@
+name: eval
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  smoke-eval:
+    runs-on: ubuntu-latest
+    env:
+      GIGBID_LLM: fake        # deterministic fake LLM: 0 paid calls
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12 .venv && uv pip install --python .venv -e ".[dev]"
+      - name: smoke eval (30 jobs) -> evals/results/smoke.json
+        run: .venv/bin/python -m evals.runners.smoke --jobs 30
+      - name: fail if metrics drop below evals/thresholds.yaml
+        run: .venv/bin/python scripts/check_eval_thresholds.py evals/results/smoke.json evals/thresholds.yaml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/

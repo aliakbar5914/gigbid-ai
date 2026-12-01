@@ -1,0 +1,4 @@
+# Lets `docker compose up --build` work from the repo root. The real file is infra/docker-compose.yml
+# (see infra/README.md). Needs Docker Compose v2.20 or newer for `include`.
+include:
+  - infra/docker-compose.yml
