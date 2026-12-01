@@ -27,6 +27,9 @@ jobs:
         working-directory: apps/web
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5   # Playwright starts the real Python API (fake LLM)
+      - run: uv venv --python 3.12 .venv && uv pip install --python .venv -e .
+        working-directory: .
       - uses: actions/setup-node@v4
         with:
           node-version: 20

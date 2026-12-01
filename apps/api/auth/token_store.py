@@ -27,9 +27,13 @@ def _fernet() -> Fernet:
     if not key:
         if os.getenv("APP_ENV", "development") == "production":
             raise RuntimeError("GIGBID_TOKEN_KEY must be set in production")
-        # development only: derive a stable key so local runs work without setup
-        key = base64.urlsafe_b64encode(hashlib.sha256(b"gigbid-dev-token-key").digest()).decode()
+        key = _dev_key()
     return Fernet(key.encode())
+
+
+def _dev_key() -> str:
+    """Development only: a stable key so local runs work without setup."""
+    return base64.urlsafe_b64encode(hashlib.sha256(b"gigbid-dev-token-key").digest()).decode()
 
 
 def save(user_id: str, provider: str, kind: str, data: dict) -> None:
